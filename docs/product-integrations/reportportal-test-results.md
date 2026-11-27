@@ -47,19 +47,19 @@ The easiest way to deploy ReportPortal it to use [Docker](https://docs.docker.co
 
 2 Download the latest compose descriptor example from [here](https://github.com/reportportal/reportportal/blob/master/docker-compose.yml). You can make it by next command:
 
-```
+```bash
 curl https://raw.githubusercontent.com/reportportal/reportportal/master/docker-compose.yml -o docker-compose.yml
 ```
 
 3 Start the application using the following command:
 
-```
+```bash
 docker-compose -p reportportal up -d --force-recreate
 ```
 
 4 Open your browser with the IP address of the deployed environment at port 8080
 
-```
+```text
 http://127.0.0.1:8080
 ```
 
@@ -98,7 +98,7 @@ You need to mention the name of your project, and from the ReportPortal settings
 
 If you run your tests from Visual Studio the results won't show up in the portal. Instead you need to run them from command line using the following command.
 
-```
+```bash
 dotnet vstest Bellatrix.Web.Tests.dll --testcasefilter:TestCategory=CI --logger:ReportPortal
 ```
 

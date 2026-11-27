@@ -49,7 +49,7 @@ checkBox.ValidateIsChecked();
 - All successful locators are cached for blazing-fast and robust reuse.
 
 **Example of AI-generated smart scrolling locator:**
-```
+```text
 new UiScrollable(new UiSelector().scrollable(true)).scrollIntoView(new UiSelector().text("Submit"))
 ```
 
@@ -74,7 +74,7 @@ ValidateByPrompt("validate that the spinner combobox has text Jupiter");
 ```
 
 **Output:**
-```
+```text
 ✅ AI Validate passed: validate that the spinner combobox has text Jupiter
 ```
 
@@ -112,7 +112,7 @@ Every test failure (and optionally every run) is diagnosed with an AI-powered ro
 - **Stacktrace and all logs** are included.
 
 **Example output:**
-```
+```text
 🧠 AI-Driven Root Cause Summary:
 ---
 ### 🧠 Root Cause Classification:  

@@ -20,7 +20,7 @@ The full guide is at [bellatrix.solutions/agent](https://bellatrix.solutions/age
 Install the CLI
 ---------------
 Once per machine. You need the .NET SDK 8 or later. The CLI is the [Bellatrix.Cli](https://www.nuget.org/packages/Bellatrix.Cli) package on NuGet:
-```
+```bash
 dotnet tool install -g Bellatrix.Cli
 bellatrix --version
 ```
@@ -29,7 +29,7 @@ The last command prints the version, for example `{"version":"3.2.0"}`. Details,
 Set Up Your Agent
 -----------------
 In the root of your test repository, run:
-```
+```bash
 bellatrix init --agent claude --language csharp --domains desktop,web,mobile
 ```
 Replace `claude` with your agent and keep only the app types you test. `init` writes the BELLATRIX skills and helper agents into your repository, in your agent's own layout. Supported agents and app types: [Support matrix](https://bellatrix.solutions/agent/support-matrix/). All options: [Set up your agent](https://bellatrix.solutions/agent/init/).
@@ -39,9 +39,15 @@ Your test project references BELLATRIX as usual (see [How to Use Starter Kits?](
 Ask Your Agent
 --------------
 Then ask your agent, for example:
-- *Write a BELLATRIX test for TC-1006 Convert 1 meter to feet in the Windows Calculator.*
-- *Automate TC-1006.*
-- *Run TC-1006 in Calculator first and show me the locators you found.*
+```prompt
+Write a BELLATRIX test for TC-1006 Convert 1 meter to feet in the Windows Calculator.
+```
+```prompt
+Automate TC-1006.
+```
+```prompt
+Run TC-1006 in Calculator first and show me the locators you found.
+```
 
 See [Automate a test case](https://bellatrix.solutions/agent/automate-test-case/) for how to write the test case and what the agent does with it.
 

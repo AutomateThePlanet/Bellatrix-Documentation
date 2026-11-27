@@ -19,7 +19,7 @@ Find detailed information about what each empty project contains or should conta
 
 NuGet Dependencies
 ------------------
-```
+```xml
 <PackageReference Include="Microsoft.NET.Test.Sdk" Version="15.7.2" />
 <PackageReference Include="MSTest.TestAdapter" Version="1.3.0" />
 <PackageReference Include="MSTest.TestFramework" Version="1.3.0" />

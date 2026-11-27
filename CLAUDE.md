@@ -37,6 +37,10 @@ repo and copy them to the other two. Per-site values live in `docs/_config.yml` 
 - Code blocks = the shared `assets/docs/{css,js}/codeblock.*` (identical on automatetheplanet.com,
   bellatrix.solutions and the SPECTRA docs: monospace, AA colours mapped onto Rouge classes, copy, "Show more" over
   20 lines). Change them in every repo together.
+  Fences: every block has a language, in lower case (Rouge is case-sensitive: `JSON` renders as unhighlighted
+  text). Shell commands: `bash` (codeblock.js marks the command, flags and values, which Rouge leaves plain).
+  A sentence the reader says to an AI agent is ```` ```prompt ````: codeblock.js renders it as the shared prompt
+  block ("You → agent", body font, copy button), not as code.
 - Code-block test (fails when any page has a code block without that behaviour, at 1440 and 390 px):
   `cd docs && jekyll build`, then `cd ../tools/code-blocks && npm ci && npx playwright install chromium &&
   node check-code-blocks.mjs ../../docs/_site` (a representative page per section and block kind, ~20 s; add `--full`

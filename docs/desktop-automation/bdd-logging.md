@@ -49,7 +49,7 @@ There cases when you need to show your colleagues or managers what tests do you 
 
 After the test is executed the following log is created:
 
-```
+```text
 > Start Test
 > Class = EnsureAssertionsTests Name = CommonActionsWithDesktopControls_Wpf
 > Ensure control (AutomationId = calendar) is NOT disabled

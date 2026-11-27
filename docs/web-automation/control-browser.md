@@ -112,7 +112,7 @@ Drivers Browsers Processes Cleanup
 ------------
 By default BELLATRIX includes internal module for handling residual browsers and drivers that for some reason weren't closed or killed. You can call the service to handle other processes too. Just call the static class **ProcessCleanupService**.
 It is a bit tricky to handle such processes when parallel execution is enabled. We use a different logic in this case. You need to let BELLATRIX know if you will execute the tests in parallel. You need to set the isParallelExecutionEnabled to true in the testFrameworkSettings.json configuration file.
-```
+```json
 "processCleanupSettings": {
   "isParallelExecutionEnabled": "false"
 },

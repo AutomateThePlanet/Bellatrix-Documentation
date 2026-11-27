@@ -27,7 +27,7 @@ It will automatically take a screenshot and send it to VRT server for analyzing.
 Config
 ------------------
 The settings section in the config file must look like this:
-```JSON
+```json
 "visualRegressionTrackerSettings ": {
   "apiUrl": "insert your api url",
   "project": "insert your project",

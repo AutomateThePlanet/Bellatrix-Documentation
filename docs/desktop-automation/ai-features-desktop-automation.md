@@ -70,7 +70,7 @@ ValidateByPrompt("validate that the label says that the button was clicked");
 ```
 
 **Output:**
-```
+```text
 ✅ AI Validate passed: verify select under meissa check box displayed
 ✅ AI Validate passed: validate that the label says that the button was clicked
 ```
@@ -111,7 +111,7 @@ Every test failure (or optionally every run) triggers a comprehensive AI-driven 
 - **Stacktrace & context**: Full debugging information is included.
 
 **Example output:**
-```
+```text
 🧠 AI-Driven Root Cause Summary:
 ---
 ### 🧠 Root Cause Classification:  

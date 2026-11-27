@@ -19,7 +19,7 @@ Find detailed information about what each empty project contains or should conta
 
 NuGet Dependencies
 ------------------
-```
+```xml
 <PackageReference Include="Bellatrix.API.MSTest" Version="1.1.0.15" />
 
 <PackageReference Include="Microsoft.EntityFrameworkCore" Version="2.0.3" />

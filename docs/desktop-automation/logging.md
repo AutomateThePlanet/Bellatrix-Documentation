@@ -59,7 +59,7 @@ Sometimes is useful to add information to the generated test log. To do it you c
 
 Generated Log, as you can see the above custom message is added to the log.
 
-```
+```text
 Start Test
 Class = EnsureAssertionsTests Name = CommonActionsWithDesktopControls_Wpf
 Ensure control (AutomationId = calendar) is NOT disabled

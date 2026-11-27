@@ -36,7 +36,7 @@ Sometimes is useful to add information to the generated test log. To do it you c
 
 Generated Log, as you can see the above custom message is added to the log.
 
-```
+```text
 [11:14:08] Start Test
 [11:14:08] Class = LoggingTests Name = GetAlbumById
 [11:14:09] Before GET request. CUSTOM MESSAGE ###

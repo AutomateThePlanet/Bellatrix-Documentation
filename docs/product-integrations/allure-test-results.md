@@ -40,7 +40,7 @@ Installation
 For Windows, Allure is available from the [Scoop](https://scoop.sh/) CLI installer.
 
 To install Allure, download and install Scoop and then execute in the Powershell: 
-```
+```bash
 scoop install allure
 ```
 
