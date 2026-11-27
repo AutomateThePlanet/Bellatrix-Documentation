@@ -1,7 +1,7 @@
 ---
 layout: default
 title:  "AI Features in Web Automation"
-excerpt: "Learn how to use the advanced LLM-powered BELLTRIX features such as element finding by prompt, assertions, self-healing, and smart failure analysis."
+excerpt: "Learn how to use the advanced LLM-powered BELLATRIX features such as element finding by prompt, assertions, self-healing, and smart failure analysis."
 date:   2025-05-28 17:00:00 +0300
 parent: web-automation
 permalink: /web-automation/ai-features/

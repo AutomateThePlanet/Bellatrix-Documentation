@@ -20,13 +20,13 @@ Introduction
 - Ability to send browser logs to centralized log storage.
 - Fully isolated and reproducible environment.
 
-[Detailed documentation](http://aerokube.com/selenoid/latest/)
+[Detailed documentation](https://aerokube.com/selenoid/latest/)
 [GitHub](https://github.com/aerokube/selenoid)
 
 
 ## Windows Setup ##
 1. **[Install Docker](https://docs.docker.com/docker-for-windows/install/)**
-2. Download **[Selenoid Configuration Manager](http://aerokube.com/cm/latest/)**
+2. Download **[Selenoid Configuration Manager](https://aerokube.com/cm/latest/)**
 3. Run one command to start Selenoid
 ```
 ./cm selenoid start --vnc

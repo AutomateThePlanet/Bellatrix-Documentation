@@ -36,7 +36,7 @@ BELLATRIX comes with two modules for helping you apply coding standards in your 
 You can override the global Visual Studio settings through a **.editorconfig **file placed on solution level.
 All projects come with a predefined set of this rules that we advise you to use. You can always change them to follow your company's global coding standards.
 
-You can read more about it [here](https://automatetheplanet.com/coding-styles-editorconfig/).
+You can read more about it [here](https://www.automatetheplanet.com/coding-styles-editorconfig/).
 
 ### StyleCop ###
 

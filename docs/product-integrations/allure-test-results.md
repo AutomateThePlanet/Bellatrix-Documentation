@@ -12,7 +12,7 @@ anchors:
 ---
 What is Allure?
 -------
-**[Allure Framework](http://allure.qatools.ru/)** is a flexible lightweight multi-language test report tool that not only shows a very concise representation of what have been tested in a neat web report form. Allure reports shorten common defect lifecycle: test failures can be divided on bugs and broken tests, also logs, steps, fixtures, attachments, timings, history and integrations with TMS and bug-tracking systems. Also, provides a clear 'big picture' of what features have been covered.
+**[Allure Framework](https://allurereport.org/)** is a flexible lightweight multi-language test report tool that not only shows a very concise representation of what have been tested in a neat web report form. Allure reports shorten common defect lifecycle: test failures can be divided on bugs and broken tests, also logs, steps, fixtures, attachments, timings, history and integrations with TMS and bug-tracking systems. Also, provides a clear 'big picture' of what features have been covered.
 
 You can find a trend of the latest runs. If you have defined any test suites, you will see them and the associated tests count.
 
@@ -37,7 +37,7 @@ The tool also includes some informative summary charts.
 Installation
 ------------
 
-For Windows, Allure is available from the [Scoop](http://scoop.sh/) CLI installer.
+For Windows, Allure is available from the [Scoop](https://scoop.sh/) CLI installer.
 
 To install Allure, download and install Scoop and then execute in the Powershell: 
 ```
@@ -45,7 +45,7 @@ scoop install allure
 ```
 
 **Manual Installation**
-Download the latest version as zip archive from [Maven Central](http://repo.maven.apache.org/maven2/io/qameta/allure/allure-commandline/).
+Download the latest version as zip archive from [Maven Central](https://repo.maven.apache.org/maven2/io/qameta/allure/allure-commandline/).
 1. Unpack the archive to allure-commandline directory.
 1. Navigate to **bin** directory.
 1. Use **allure.bat** for Windows or **allure** for other Unix platforms.
