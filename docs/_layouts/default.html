@@ -1,83 +1,82 @@
 {% include header.html %}
 {%- comment -%}
-Docs page = the layout of the bellatrix.solutions /agent/ docs (AgentDocsPage.astro): grey heading band,
-docs column, light-blue sidebar on the right (sticky) with the docs navigation from _config.yml `navigation`
-and the current page's anchors (front matter `anchors`). Below 920px the sidebar moves under the content
-and a "Jump to" select at the top of the page replaces it.
-{%- endcomment -%}
-{%- assign section = site.navigation[page.parent] -%}
-<main class="agent-docs bx2-docs docs-main" data-brand="bellatrix">
-	<div class="bx2-docs-main">
-		<div class="bx2-docs-head">
-			<span class="bx2-docs-badge">{{ site.docs_label }}{% if section %} · {{ section.title }}{% endif %}</span>
-			<h1>{{ page.title }}</h1>
-			{%- if page.excerpt %}
-			<p class="bx2-docs-sub">{{ page.excerpt }}</p>
-			{%- endif %}
-		</div>
-		{%- if site.navigation.size > 0 %}
-		<div class="docs-jump">
-			<label for="page-nav-mobile">Jump to</label>
-			<select id="page-nav-mobile" name="docs_nav">
-				{%- for post in site.navigation %}
-				{%- assign navurl = '/' | append: post[0] | append: '/' %}
-				<option value="{{ navurl | relative_url }}"{% if navurl == page.permalink %} selected{% endif %}>{{ post[1].title | escape }}</option>
-				{%- if post[1].submenu.size > 0 and page.parent == post[0] %}
-				{%- for subpost in post[1].submenu %}
-				{%- assign subnavurl = navurl | append: subpost[0] | append: '/' %}
-				<option value="{{ subnavurl | relative_url }}"{% if subnavurl == page.permalink %} selected{% endif %}>&nbsp;&nbsp;– {{ subpost[1].title | escape }}</option>
-				{%- endfor %}
-				{%- endif %}
-				{%- endfor %}
-			</select>
-		</div>
-		{%- endif %}
-		<div id="page-content" class="bx2-docs-content docs-content">
-{{ content }}
-		</div>
-	</div>
+Docs page = the production layout of docs.bellatrix.solutions (master), styled by the site theme
+(assets/site/css/bellatrix-combined.css): green heading band, the light-blue page nav on the right that
+starts inside the band (#page-nav.js-moving-nav, kept in view on scroll by interactive.js initPageNav),
+content column on the left. Differences to production: no Google Custom Search box (the docs search is
+in the header), the current page in the nav is highlighted instead of greyed (docs.css), code blocks are
+the shared code blocks (codeblock.css / codeblock.js). Shared by the C#, Java and JavaScript docs.
+{%- endcomment %}
+<main id="page" class="bottom-60">
 	{%- if site.navigation.size > 0 %}
-	<aside class="bx2-docs-aside">
-		<div class="bx2-docs-aside-inner">
-			<nav class="bx2-docs-nav docs-nav" aria-label="Documentation navigation">
-				<ul>
-				{%- for post in site.navigation %}
-					{%- assign navurl = '/' | append: post[0] | append: '/' %}
-					{%- assign open = false %}
-					{%- if navurl == page.permalink or page.parent == post[0] %}{% assign open = true %}{% endif %}
-					<li class="docs-nav-section{% if open %} is-open{% endif %}">
-						<a href="{{ navurl | relative_url }}"{% if navurl == page.permalink %} aria-current="page"{% endif %}>{{ post[1].title | escape }}</a>
-						{%- if open %}
-						{%- if post[1].submenu.size > 0 %}
-						<ul class="docs-nav-pages">
-							{%- for subpost in post[1].submenu %}
-							{%- assign subnavurl = navurl | append: subpost[0] | append: '/' %}
-							<li>
-								<a href="{{ subnavurl | relative_url }}"{% if subnavurl == page.permalink %} aria-current="page"{% endif %}>{{ subpost[1].title | escape }}</a>
-								{%- if subnavurl == page.permalink and page.anchors.size > 0 %}
-								<ul class="bx2-docs-anchors">
-									{%- for anchor in page.anchors %}
-									<li><a href="#{{ anchor[0] }}" data-anchor="{{ anchor[0] }}">{{ anchor[1] }}</a></li>
-									{%- endfor %}
-								</ul>
-								{%- endif %}
-							</li>
-							{%- endfor %}
-						</ul>
-						{%- elsif navurl == page.permalink and page.anchors.size > 0 %}
-						<ul class="bx2-docs-anchors">
+	<nav id="page-nav" class="tat-u-xl-2-5 padding-30 bottom-60 lightblue text-blue js-stopscroll js-moving-nav" aria-label="Documentation navigation">
+		<label for="page-nav-mobile" class="sr-only">Jump to a documentation page</label>
+		<select id="page-nav-mobile" name="features_nav">
+			{%- for post in site.navigation %}
+			{%- assign navurl = '/' | append: post[0] | append: '/' %}
+			<option value="{{ navurl | relative_url }}"{% if navurl == page.permalink %} selected{% endif %}>{{ post[1].title | escape }}</option>
+			{%- if post[1].submenu.size > 0 and page.parent == post[0] %}
+			{%- for subpost in post[1].submenu %}
+			{%- assign subnavurl = navurl | append: subpost[0] | append: '/' %}
+			<option value="{{ subnavurl | relative_url }}"{% if subnavurl == page.permalink %} selected{% endif %}>- {{ subpost[1].title | escape }}</option>
+			{%- endfor %}
+			{%- endif %}
+			{%- endfor %}
+		</select>
+		<ul id="menu-pagenav">
+			{%- for post in site.navigation %}
+			{%- assign navurl = '/' | append: post[0] | append: '/' %}
+			{%- assign parenturl = post[0] %}
+			{%- if navurl != page.permalink and parenturl != page.parent %}
+			<li class="menu-item"><a href="{{ navurl | relative_url }}">{{ post[1].title | escape }}</a></li>
+			{%- else %}
+			<li class="menu-item{% if navurl == page.permalink %} current-menu-item{% endif %}{% if page.parent == parenturl %} current-menu-parent{% endif %}">
+				<a href="{{ navurl | relative_url }}"{% if navurl == page.permalink %} aria-current="page"{% endif %}>{{ post[1].title | escape }}</a>
+				{%- if post[1].submenu.size > 0 %}
+				<ul class="sub-menu">
+					{%- for subpost in post[1].submenu %}
+					{%- assign subnavurl = navurl | append: subpost[0] | append: '/' %}
+					<li class="sub-feature{% if subnavurl == page.permalink %} current-menu-item{% endif %}">
+						<a href="{{ subnavurl | relative_url }}"{% if subnavurl == page.permalink %} aria-current="page"{% endif %}>{{ subpost[1].title | escape }}</a>
+						{%- if subnavurl == page.permalink and page.anchors.size > 0 %}
+						<ul class="sub-menu">
 							{%- for anchor in page.anchors %}
-							<li><a href="#{{ anchor[0] }}" data-anchor="{{ anchor[0] }}">{{ anchor[1] }}</a></li>
+							<li class="sub-feature sub-anchor"><a href="#{{ anchor[0] }}" class="js-scroll" data-scrollto="{{ anchor[0] }}">{{ anchor[1] }}</a></li>
 							{%- endfor %}
 						</ul>
-						{%- endif %}
 						{%- endif %}
 					</li>
-				{%- endfor %}
+					{%- endfor %}
 				</ul>
-			</nav>
-		</div>
-	</aside>
+				{%- elsif navurl == page.permalink and page.anchors.size > 0 %}
+				<ul class="sub-menu">
+					{%- for anchor in page.anchors %}
+					<li class="sub-feature sub-anchor"><a href="#{{ anchor[0] }}" class="js-scroll" data-scrollto="{{ anchor[0] }}">{{ anchor[1] }}</a></li>
+					{%- endfor %}
+				</ul>
+				{%- endif %}
+			</li>
+			{%- endif %}
+			{%- endfor %}
+		</ul>
+	</nav>
 	{%- endif %}
+
+	<div id="page-heading" class="gray">
+		<div class="container tat-g">
+			<div class="tat-u-1 tat-u-xl-3-5 tat-u-xxl-2-3 padded-60">
+				<h1 id="page-title" class="text-white">{{ page.title }}</h1>
+				{%- if page.excerpt %}
+				<h4 id="page-subtitle" class="text-white">{{ page.excerpt }}</h4>
+				{%- endif %}
+			</div>
+		</div>
+	</div>
+
+	<section class="padded-40 container">
+		<section id="documentation-content" class="tat-u-1 tat-u-xl-3-5 tat-u-xxl-2-3 feature-section bottom-40">
+{{ content }}
+		</section>
+	</section>
 </main>
 {% include footer.html %}

@@ -421,23 +421,8 @@
     }, { passive: true });
   }
 
-  // Long code samples collapse behind an "Expand" button (theme base.js codeListener).
-  function initCodeExpand() {
-    document.querySelectorAll('#page-content pre').forEach(function (pre) {
-      if (pre.offsetHeight <= 750) return;
-      pre.classList.add('expand');
-      var btn = document.createElement('button');
-      btn.type = 'button';
-      btn.className = 'expand-button';
-      btn.textContent = 'Expand';
-      pre.parentNode.insertBefore(btn, pre.nextSibling);
-      btn.addEventListener('click', function (e) {
-        e.preventDefault();
-        pre.classList.remove('expand');
-        btn.remove();
-      });
-    });
-  }
+  // Code blocks (copy button, "Show more" over 20 lines, monospace, AA colours): /js/codeblock.js,
+  // the shared implementation of automatetheplanet.com, bellatrix.solutions and the docs sites.
 
   function init() {
     initYouTube();
@@ -450,7 +435,6 @@
     initLottie();
     initVideos();
     initPageNav();
-    initCodeExpand();
   }
 
   document.readyState === 'loading'

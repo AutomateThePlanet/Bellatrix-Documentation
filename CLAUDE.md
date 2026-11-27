@@ -29,9 +29,14 @@ repo and copy them to the other two. Per-site values live in `docs/_config.yml` 
 - Site chrome = bellatrix.solutions: `node tools/sync-site-chrome.mjs [path-to-Bellatrix-Website-v2]` regenerates
   `_includes/site-header.html` / `site-footer.html` from the website's Header.astro / Footer.astro and copies its
   CSS, JS (`interactive.js`), fonts and theme images to `assets/site/`. Never edit those files by hand.
-- Page layout (`_layouts/default.html`, `assets/docs/css/docs.css`, `assets/docs/js/docs.js`) = the /agent/ docs
-  layout of bellatrix.solutions: heading band, docs column, sticky sidebar built from `_config.yml` `navigation`
-  plus the page's front matter `anchors`.
+- Page layout (`_layouts/default.html`) = the production layout of docs.bellatrix.solutions, styled by the theme
+  in `assets/site/css/bellatrix-combined.css`: green heading band, `#page-nav` on the right starting inside the band
+  (kept in view by interactive.js initPageNav), built from `_config.yml` `navigation` + front matter `anchors`.
+  `assets/docs/css/docs.css` + `docs.js` only add: current page highlighted (never grey), 24px gap when the nav is
+  stuck, callout, skip link, search dropdown. Verify against production with computed styles, not by eye.
+- Code blocks = the shared `assets/docs/{css,js}/codeblock.*` (identical on automatetheplanet.com,
+  bellatrix.solutions and the SPECTRA docs: monospace, AA colours mapped onto Rouge classes, copy, "Show more" over
+  20 lines). Change them in every repo together.
 - Search: one client-side search in the header (`assets/docs/js/docs-search.js`, lunr in `assets/docs/js/vendor/`).
   The index `assets/docs/zzzz-search-data.json` (served at `/assets/docs/search-data.json`) is built by Jekyll;
   the zzzz name makes Jekyll render it after every page. No Google Custom Search.
