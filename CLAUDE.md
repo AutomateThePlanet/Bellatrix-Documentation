@@ -39,7 +39,8 @@ repo and copy them to the other two. Per-site values live in `docs/_config.yml` 
   20 lines). Change them in every repo together.
 - Code-block test (fails when any page has a code block without that behaviour, at 1440 and 390 px):
   `cd docs && jekyll build`, then `cd ../tools/code-blocks && npm ci && npx playwright install chromium &&
-  node check-code-blocks.mjs ../../docs/_site`. `codeblock-check.mjs` is the same file in the ATP and
+  node check-code-blocks.mjs ../../docs/_site` (a representative page per section and block kind, ~20 s; add `--full`
+  for every page, several minutes). `codeblock-check.mjs` is the same file in the ATP and
   bellatrix.solutions test suites.
 - Search: one client-side search in the header (`assets/docs/js/docs-search.js`, lunr in `assets/docs/js/vendor/`).
   The index `assets/docs/zzzz-search-data.json` (served at `/assets/docs/search-data.json`) is built by Jekyll;
