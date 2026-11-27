@@ -1,7 +1,7 @@
 ---
 layout: default
 title:  "AI Features in iOS Automation"
-excerpt: "Learn how to use the advanced LLM-powered BELLTRIX features such as element finding by prompt, assertions, self-healing, and smart failure analysis."
+excerpt: "Learn how to use the advanced LLM-powered BELLATRIX features such as element finding by prompt, assertions, self-healing, and smart failure analysis."
 date:   2025-05-28 17:00:00 +0300
 parent: ios-automation
 permalink: /ios-automation/ai-features/  
@@ -44,11 +44,11 @@ compute.Click();
 - All successful locators are cached for instant and resilient future use.
 
 **Example of AI-generated NSPredicate locator:**
-```
+```text
 nspredicate=label == 'ComputeSumButton'
 ```
 or for fuzzy matches:
-```
+```text
 nspredicate=label CONTAINS 'Sum'
 ```
 
@@ -67,7 +67,7 @@ ValidateByPrompt("validate that the result is 11");
 ```
 
 **Output:**
-```
+```text
 ✅ AI Validate passed: validate that the result is 11
 ```
 
@@ -106,7 +106,7 @@ On every test failure (or optionally on every run), BELLATRIX provides comprehen
 - **Stacktrace and full log output** for investigation.
 
 **Example output:**
-```
+```text
 🧠 AI-Driven Root Cause Summary:
 ---
 ### 🧠 Root Cause Classification:  

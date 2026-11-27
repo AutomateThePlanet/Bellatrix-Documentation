@@ -80,10 +80,10 @@ As mentioned before, if you use the BrowserStack attribute on method level it ov
 ```csharp
 [BrowserStack(BrowserType.Chrome, "62", "Windows", "10", 1000, 500, Lifecycle.ReuseIfStarted)]
 ```
-```
+```csharp
 [BrowserStack(BrowserType.Chrome, "62", "Windows", "10", MobileWindowSize._320_568, Lifecycle.ReuseIfStarted)]
 ```
-```
+```csharp
 [BrowserStack(BrowserType.Chrome, "62", "Windows", "10", TabletWindowSize._600_1024, Lifecycle.ReuseIfStarted)]
 ```
 As you can see with the BrowserStack attribute we can change the browser window size again.

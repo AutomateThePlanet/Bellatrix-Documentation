@@ -1,7 +1,7 @@
 ---
 layout: default
 title:  "AI Features in Desktop Automation"
-excerpt: "Learn how to use the advanced LLM-powered BELLTRIX features such as element finding by prompt, assertions, self-healing, and smart failure analysis."
+excerpt: "Learn how to use the advanced LLM-powered BELLATRIX features such as element finding by prompt, assertions, self-healing, and smart failure analysis."
 date:   2025-05-28 17:00:00 +0300
 parent: web-automation
 permalink: /desktop-automation/ai-features/  
@@ -70,7 +70,7 @@ ValidateByPrompt("validate that the label says that the button was clicked");
 ```
 
 **Output:**
-```
+```text
 ✅ AI Validate passed: verify select under meissa check box displayed
 ✅ AI Validate passed: validate that the label says that the button was clicked
 ```
@@ -111,7 +111,7 @@ Every test failure (or optionally every run) triggers a comprehensive AI-driven 
 - **Stacktrace & context**: Full debugging information is included.
 
 **Example output:**
-```
+```text
 🧠 AI-Driven Root Cause Summary:
 ---
 ### 🧠 Root Cause Classification:  

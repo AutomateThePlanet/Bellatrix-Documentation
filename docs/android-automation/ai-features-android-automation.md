@@ -1,7 +1,7 @@
 ---
 layout: default
 title:  "AI Features in Android Automation"
-excerpt: "Learn how to use the advanced LLM-powered BELLTRIX features such as element finding by prompt, assertions, self-healing, and smart failure analysis."
+excerpt: "Learn how to use the advanced LLM-powered BELLATRIX features such as element finding by prompt, assertions, self-healing, and smart failure analysis."
 date:   2025-05-28 17:00:00 +0300
 parent: android-automation
 permalink: /android-automation/ai-features/  
@@ -49,7 +49,7 @@ checkBox.ValidateIsChecked();
 - All successful locators are cached for blazing-fast and robust reuse.
 
 **Example of AI-generated smart scrolling locator:**
-```
+```text
 new UiScrollable(new UiSelector().scrollable(true)).scrollIntoView(new UiSelector().text("Submit"))
 ```
 
@@ -74,7 +74,7 @@ ValidateByPrompt("validate that the spinner combobox has text Jupiter");
 ```
 
 **Output:**
-```
+```text
 ✅ AI Validate passed: validate that the spinner combobox has text Jupiter
 ```
 
@@ -112,7 +112,7 @@ Every test failure (and optionally every run) is diagnosed with an AI-powered ro
 - **Stacktrace and all logs** are included.
 
 **Example output:**
-```
+```text
 🧠 AI-Driven Root Cause Summary:
 ---
 ### 🧠 Root Cause Classification:  

@@ -1,0 +1,59 @@
+# BELLATRIX C# Documentation
+
+Jekyll site in `docs/`, published by GitHub Pages (legacy build, branch `master`, folder `/docs`) at
+https://docs.bellatrix.solutions. GitHub Pages builds with its own Jekyll 3.x: keep Liquid Jekyll-3 compatible,
+no plugins.
+
+## Commits
+
+Never add Co-Authored-By, Claude-Session or "Generated with Claude Code" lines to commits, tags, releases or PR
+descriptions. Commits are authored only by Anton (Anton Angelov <aangelov@automatetheplanet.com>, author and
+committer). `.claude/settings.json` sets `includeCoAuthoredBy: false` and empty `attribution`.
+Check before pushing: `git log origin/master..HEAD --format=%B | grep -ciE "^Co-Authored-By:.*Claude|^Claude-Session:|Generated with \[?Claude Code"` must print 0.
+
+## Run locally
+
+```
+cd docs
+jekyll serve --force_polling        # http://localhost:4000 (Ruby 3.3 + jekyll 4.x gem)
+jekyll build                        # output in docs/_site
+```
+
+## Shared with the Java and JavaScript docs
+
+`docs/_includes/`, `docs/_layouts/`, `docs/assets/site/`, `docs/assets/docs/` and `tools/` are identical in
+Bellatrix-Documentation, Bellatrix-Java-Documentation and Bellatrix-JavaScript-Documentation. Change them in one
+repo and copy them to the other two. Per-site values live in `docs/_config.yml` (`title`, `url`, `docs_label`,
+`navigation`).
+
+- Site chrome = bellatrix.solutions: `node tools/sync-site-chrome.mjs [path-to-Bellatrix-Website-v2]` regenerates
+  `_includes/site-header.html` / `site-footer.html` from the website's Header.astro / Footer.astro and copies its
+  CSS, JS (`interactive.js`), fonts and theme images to `assets/site/`. Never edit those files by hand.
+- Page layout (`_layouts/default.html`) = the production layout of docs.bellatrix.solutions, styled by the theme
+  in `assets/site/css/bellatrix-combined.css`: green heading band, `#page-nav` on the right starting inside the band
+  (kept in view by interactive.js initPageNav), built from `_config.yml` `navigation` + front matter `anchors`.
+  `assets/docs/css/docs.css` + `docs.js` only add: current page highlighted (never grey), 24px gap when the nav is
+  stuck, callout, skip link, search dropdown. Verify against production with computed styles, not by eye.
+- Code blocks = the shared `assets/docs/{css,js}/codeblock.*` (identical on automatetheplanet.com,
+  bellatrix.solutions and the SPECTRA docs: monospace, AA colours mapped onto Rouge classes, copy, "Show more" over
+  20 lines). Change them in every repo together.
+  Fences: every block has a language, in lower case (Rouge is case-sensitive: `JSON` renders as unhighlighted
+  text). Shell commands: `bash` (`powershell`, `cmd`); shell and terminal blocks are plain monospace, no
+  token colours (owner decision): colouring is for real code only.
+  A sentence the reader says to an AI agent is ```` ```prompt ````: codeblock.js renders it as the shared prompt
+  block ("You → agent", body font, copy button), not as code.
+- Code-block test (fails when any page has a code block without that behaviour, at 1440 and 390 px):
+  `cd docs && jekyll build`, then `cd ../tools/code-blocks && npm ci && npx playwright install chromium &&
+  node check-code-blocks.mjs ../../docs/_site` (a representative page per section and block kind, ~20 s; add `--full`
+  for every page, several minutes). `codeblock-check.mjs` is the same file in the ATP and
+  bellatrix.solutions test suites.
+- Search: one client-side search in the header (`assets/docs/js/docs-search.js`, lunr in `assets/docs/js/vendor/`).
+  The index `assets/docs/zzzz-search-data.json` (served at `/assets/docs/search-data.json`) is built by Jekyll;
+  the zzzz name makes Jekyll render it after every page. No Google Custom Search.
+
+## Content conventions
+
+- Every page: front matter `title`, `excerpt`, `parent` (navigation key), `permalink: /<parent>/<slug>/`, `anchors`
+  (heading id → sidebar label). Add new pages to `navigation` in `_config.yml`.
+- Images: `../images/<file>` relative to the page's permalink folder.
+- Links to bellatrix.solutions / automatetheplanet.com use the final URL (no redirect hop).

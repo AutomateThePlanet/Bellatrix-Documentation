@@ -12,7 +12,7 @@ anchors:
 ---
 What is ReportPortal?
 -------
-**[ReportPortal](http://reportportal.io/)** is a service, that provides increased capabilities to speed up results analysis and reporting through the use of built-in analytic features. ReportPortal is a great addition to the Continuous Integration and Continuous Testing process.
+**[ReportPortal](https://reportportal.io/)** is a service, that provides increased capabilities to speed up results analysis and reporting through the use of built-in analytic features. ReportPortal is a great addition to the Continuous Integration and Continuous Testing process.
 
 The tool gives you the capability to create custom dashboards. I have created a dashboard visualizing the data from our latest BELLATRIX test runs. The first one shows the passing rate of all tests. The next one displays overall statistics- how many tests were executed and various types of bugs after the investigation process. Bellow, you can find some trend charts between runs. Also, there are some nice widgets for making a comparison between the test runs duration. 
 
@@ -47,19 +47,19 @@ The easiest way to deploy ReportPortal it to use [Docker](https://docs.docker.co
 
 2 Download the latest compose descriptor example from [here](https://github.com/reportportal/reportportal/blob/master/docker-compose.yml). You can make it by next command:
 
-```
+```bash
 curl https://raw.githubusercontent.com/reportportal/reportportal/master/docker-compose.yml -o docker-compose.yml
 ```
 
 3 Start the application using the following command:
 
-```
+```bash
 docker-compose -p reportportal up -d --force-recreate
 ```
 
 4 Open your browser with the IP address of the deployed environment at port 8080
 
-```
+```text
 http://127.0.0.1:8080
 ```
 
@@ -98,7 +98,7 @@ You need to mention the name of your project, and from the ReportPortal settings
 
 If you run your tests from Visual Studio the results won't show up in the portal. Instead you need to run them from command line using the following command.
 
-```
+```bash
 dotnet vstest Bellatrix.Web.Tests.dll --testcasefilter:TestCategory=CI --logger:ReportPortal
 ```
 

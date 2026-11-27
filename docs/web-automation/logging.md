@@ -48,7 +48,7 @@ Sometimes is useful to add information to the generated test log. To do it you c
 
 As you can see the above custom message is added to the log.
 
-```
+```text
 \#\#\#\# Start Chrome on PORT = 53153
 Start Test
 Class = LoggingTests Name = AddCustomMessagesToLog

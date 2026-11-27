@@ -53,7 +53,7 @@ One can customize the plugin through the config.
 Config
 ------------------
 The settings section in the config file must look like this:
-```JSON
+```json
 "zephyrSettings": {
   "isEnabled": "true",
   "apiUrl": "insert/the/url/of/the/api",

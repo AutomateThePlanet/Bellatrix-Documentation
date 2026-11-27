@@ -14,7 +14,7 @@ What is Lighthouse?
 -------
 Built by Google **[Lighthouse](https://github.com/GoogleChrome/lighthouse)** is an open-source auditing tool for developers. It works over the chrome-dev-tools and runs a series of audits to measure the web application under test on the following: performance, accessibility, SEO, best practices, PWA (progressive web applications). Lighthouse works as a Chrome/Firefox add-ons or in a CLI mode, or as a node application.
 **Requirements**: Node.js + Lighthouse CLI
-```
+```bash
 npm install -g lighthouse
 ```
 BELLATRIX uses under the hood the Lighthouse Node CLI. The Node CLI provides the most flexibility in how Lighthouse runs can be configured and reported. Users who want more advanced usage or want to run Lighthouse in an automated fashion should use the Node CLI. Our BELLATRIX integration allows you to analyze your pages automatically after you have logged in or performed actions on them. Additionally exposes many assertion methods for checking the scores and values of various Lighthouse audits. On top of this, HTML, CSV, and JSON reports will be published for each test in your CI jobs.

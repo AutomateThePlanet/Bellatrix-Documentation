@@ -149,7 +149,7 @@ BDD Logging
 -----------
 All layout assertion methods have full BDD logging support. Below you can find the generated BDD log. Of course if you use BELLATRIX page objects the log looks even better as mentioned in previous chapters.
 
-```
+```text
 >Start Test
 >Class = LayoutTestingTests Name = TestPageLayout
 >Assert control (Name = Transfer Button) is above of control (automationId = calendar).

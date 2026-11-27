@@ -20,7 +20,7 @@ Configuration
 -------------
 When you turn on the feature and will assign listeners to common actions in the framework that will populate the auto-generated test case's steps and expected results.
 In the **testFrameworkSettings.json** file you need to enable the integration.
-```
+```json
   "dynamicTestCasesSettings": {
     "isEnabled": "true"
   },

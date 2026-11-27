@@ -36,7 +36,7 @@ Sometimes is useful to add information to the generated test log. To do it you c
 
 Generated Log, as you can see the above custom message is added to the log.
 
-```
+```text
 Start Test
 Class = LoggingTests Name = ButtonClicked_When_CallClickMethod
 $$$ Before clicking the button $$$

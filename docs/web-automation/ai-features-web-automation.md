@@ -1,7 +1,7 @@
 ---
 layout: default
 title:  "AI Features in Web Automation"
-excerpt: "Learn how to use the advanced LLM-powered BELLTRIX features such as element finding by prompt, assertions, self-healing, and smart failure analysis."
+excerpt: "Learn how to use the advanced LLM-powered BELLATRIX features such as element finding by prompt, assertions, self-healing, and smart failure analysis."
 date:   2025-05-28 17:00:00 +0300
 parent: web-automation
 permalink: /web-automation/ai-features/
@@ -79,7 +79,7 @@ ValidateByPrompt("validate that the total is 54 euro and the vat is 9 euro and -
 ```
 
 **Output:**
-```
+```text
 ✅ AI Validate passed: validate that view cart button is visible
 ✅ AI Validate passed: validate that the total is 54 euro and the vat is 9 euro and -5 coupon applied and exactly 1 item added
 ```
@@ -134,7 +134,7 @@ On every failure (or optionally every run), BELLATRIX performs a comprehensive A
 *![smart-ai-analysis](../images/smart-ai-analysis.jpeg)*
 
 **Example output:**
-```
+```text
 🧠 AI-Driven Root Cause Summary:
 ---
 ### 🧠 Root Cause Classification:  

@@ -43,7 +43,7 @@ Get last message.
 Config
 ------------------
 The settings section in the config file must look like this:
-```JSON
+```json
 "twilioSettings": {
   "accountSID": "insert your account SID",
   "authToken": "insert your auth token",
