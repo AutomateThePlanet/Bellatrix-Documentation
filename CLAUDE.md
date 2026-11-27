@@ -1,0 +1,44 @@
+# BELLATRIX C# Documentation
+
+Jekyll site in `docs/`, published by GitHub Pages (legacy build, branch `master`, folder `/docs`) at
+https://docs.bellatrix.solutions. GitHub Pages builds with its own Jekyll 3.x: keep Liquid Jekyll-3 compatible,
+no plugins.
+
+## Commits
+
+Never add Co-Authored-By, Claude-Session or "Generated with Claude Code" lines to commits, tags, releases or PR
+descriptions. Commits are authored only by Anton (Anton Angelov <aangelov@automatetheplanet.com>, author and
+committer). `.claude/settings.json` sets `includeCoAuthoredBy: false` and empty `attribution`.
+Check before pushing: `git log origin/master..HEAD --format=%B | grep -ciE "^Co-Authored-By:.*Claude|^Claude-Session:|Generated with \[?Claude Code"` must print 0.
+
+## Run locally
+
+```
+cd docs
+jekyll serve --force_polling        # http://localhost:4000 (Ruby 3.3 + jekyll 4.x gem)
+jekyll build                        # output in docs/_site
+```
+
+## Shared with the Java and JavaScript docs
+
+`docs/_includes/`, `docs/_layouts/`, `docs/assets/site/`, `docs/assets/docs/` and `tools/` are identical in
+Bellatrix-Documentation, Bellatrix-Java-Documentation and Bellatrix-JavaScript-Documentation. Change them in one
+repo and copy them to the other two. Per-site values live in `docs/_config.yml` (`title`, `url`, `docs_label`,
+`navigation`).
+
+- Site chrome = bellatrix.solutions: `node tools/sync-site-chrome.mjs [path-to-Bellatrix-Website-v2]` regenerates
+  `_includes/site-header.html` / `site-footer.html` from the website's Header.astro / Footer.astro and copies its
+  CSS, JS (`interactive.js`), fonts and theme images to `assets/site/`. Never edit those files by hand.
+- Page layout (`_layouts/default.html`, `assets/docs/css/docs.css`, `assets/docs/js/docs.js`) = the /agent/ docs
+  layout of bellatrix.solutions: heading band, docs column, sticky sidebar built from `_config.yml` `navigation`
+  plus the page's front matter `anchors`.
+- Search: one client-side search in the header (`assets/docs/js/docs-search.js`, lunr in `assets/docs/js/vendor/`).
+  The index `assets/docs/zzzz-search-data.json` (served at `/assets/docs/search-data.json`) is built by Jekyll;
+  the zzzz name makes Jekyll render it after every page. No Google Custom Search.
+
+## Content conventions
+
+- Every page: front matter `title`, `excerpt`, `parent` (navigation key), `permalink: /<parent>/<slug>/`, `anchors`
+  (heading id → sidebar label). Add new pages to `navigation` in `_config.yml`.
+- Images: `../images/<file>` relative to the page's permalink folder.
+- Links to bellatrix.solutions / automatetheplanet.com use the final URL (no redirect hop).
