@@ -4,5 +4,5 @@ _site
 .jekyll-cache
 .jekyll-metadata
 vendor
-# self-hosted theme vendor libs (not bundler's vendor/)
-!docs/assets/theme/vendor/
+# vendored search engine (lunr), not bundler's vendor/
+!docs/assets/docs/js/vendor/

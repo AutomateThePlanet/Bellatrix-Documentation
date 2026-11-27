@@ -13,7 +13,9 @@
 # you will see them accessed via {{ site.title }}, {{ site.email }}, and so on.
 # You can create any custom variable you would like, and they will be accessible
 # in the templates via {{ site.myvariable }}.
-title: Bellatrix Docs
+title: BELLATRIX C# Docs
+# badge on every page heading (shared layout, see _layouts/default.html)
+docs_label: "C# docs"
 email: aangelov@bellatrix.solutions
 description: >- # this means to ignore newlines until "baseurl:"
   Here you can find rich documentation about the different features and configurations of Bellatrix Test Framework.
