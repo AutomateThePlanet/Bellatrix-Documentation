@@ -6,3 +6,6 @@ _site
 vendor
 # vendored search engine (lunr), not bundler's vendor/
 !docs/assets/docs/js/vendor/
+
+# tools/code-blocks (npm)
+node_modules/
