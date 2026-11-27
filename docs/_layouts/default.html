@@ -75,6 +75,13 @@ the shared code blocks (codeblock.css / codeblock.js). Shared by the C#, Java an
 
 	<section class="padded-40 container">
 		<section id="documentation-content" class="tat-u-1 tat-u-xl-3-5 tat-u-xxl-2-3 feature-section bottom-40">
+			{%- comment -%} TypeScript docs: pages whose examples are not written yet (_data/csharp_only_examples.yml) {%- endcomment -%}
+			{%- assign csharp_path = site.data.csharp_only_examples[page.url] %}
+			{%- if csharp_path %}
+			<div class="docs-callout docs-callout-pending" role="note">
+				<p><span class="docs-callout-label">Coming soon</span>Not yet available for TypeScript — see the <a href="https://docs.bellatrix.solutions{{ csharp_path }}">C# version</a>.</p>
+			</div>
+			{%- endif %}
 {{ content }}
 		</section>
 	</section>

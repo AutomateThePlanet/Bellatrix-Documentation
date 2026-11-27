@@ -9,6 +9,9 @@
  * Code blocks: the shared codeblock.css / codeblock.js. Shared by the C#, Java and JavaScript docs.
  */
 
+/* ===== heading band: production green (#3d917d, 3.79:1 with white) darkened in the same hue to 4.52:1 (AA) ===== */
+.single-features #page-heading { background-color: #378371; }
+
 /* ===== nav: current page highlighted, not greyed ===== */
 #page-nav .current-menu-item:not(.sub-anchor) > a,
 #page-nav .current-menu-item:not(.sub-anchor) > a:hover { color: #274492; font-weight: 600; position: relative; }
@@ -40,6 +43,8 @@
   font-weight: 700; letter-spacing: 0.06em; padding: 1px 8px; text-transform: uppercase; vertical-align: 2px;
 }
 #documentation-content .docs-callout a { color: #274492; text-decoration: underline; }
+#documentation-content .docs-callout-pending { border-left-color: #ed9d13; }
+#documentation-content .docs-callout-pending .docs-callout-label { background: #fbe3b5; }
 
 /* skip link */
 .docs-skip:focus { position: fixed !important; left: 1rem; top: 1rem; width: auto; height: auto; clip: auto; z-index: 1000; padding: 0.5rem 1rem; background: #fff; color: #14234c; }
