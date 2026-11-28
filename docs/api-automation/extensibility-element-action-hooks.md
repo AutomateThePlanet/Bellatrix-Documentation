@@ -4,7 +4,7 @@ title:  "Extensibility- Element Action Hooks"
 excerpt: "Learn how to extend BELLATRIX web element controls using element action hooks."
 date:   2021-06-23 06:50:17 +0200
 parent: web-automation
-permalink: /web-automation/extensibility-element-action-hooks/
+permalink: /api-automation/extensibility-element-action-hooks/
 anchors:
   introduction: Introduction
   example: Example
