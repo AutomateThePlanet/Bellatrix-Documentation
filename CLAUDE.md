@@ -50,6 +50,12 @@ repo and copy them to the other two. Per-site values live in `docs/_config.yml` 
 - Search: one client-side search in the header (`assets/docs/js/docs-search.js`, lunr in `assets/docs/js/vendor/`).
   The index `assets/docs/zzzz-search-data.json` (served at `/assets/docs/search-data.json`) is built by Jekyll;
   the zzzz name makes Jekyll render it after every page. No Google Custom Search.
+- AI / search visibility (no plugins, Jekyll 3 and 4): `_includes/head-seo.html` (shared) writes title, meta
+  description, canonical, Open Graph, Twitter card and one JSON-LD `@graph` (WebSite on the home page; TechArticle,
+  SoftwareSourceCode and BreadcrumbList on every page; per-site `code_repository`, `programming_language`,
+  `social_image` in `_config.yml`; front matter `noindex: true` adds robots noindex and drops the JSON-LD).
+  `sitemap.xml` and `0000-llms-full.txt` (shared) and `llms.txt` (per site) are built from `navigation`, so a page
+  not in the navigation is in none of them. `robots.txt` (per site) allows all crawlers, AI crawlers by name.
 
 ## Content conventions
 
