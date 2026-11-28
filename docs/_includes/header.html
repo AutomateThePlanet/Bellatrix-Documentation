@@ -2,20 +2,14 @@
 <html lang="en-US" data-search-index="{{ '/assets/docs/search-data.json' | relative_url }}">
 {%- comment -%}
 Shared by the C#, Java and JavaScript BELLATRIX docs (docs/_includes, docs/_layouts and docs/assets/{site,docs}
-are identical in the three repos; per-site values live in _config.yml: title, url, docs_label).
+are identical in the three repos; per-site values live in _config.yml: title, url, docs_label, code_repository,
+programming_language, social_image). Meta tags + JSON-LD: _includes/head-seo.html.
 Site chrome (header, footer, CSS, JS, fonts) = bellatrix.solutions, copied by tools/sync-site-chrome.mjs.
 {%- endcomment %}
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>{% if page.title %}{{ page.title }} - {% endif %}{{ site.title }}</title>
-  <meta name="description" content="{% if page.excerpt %}{{ page.excerpt | strip_html | strip }}{% else %}{{ site.description | strip }}{% endif %}">
-  <link rel="canonical" href="{{ page.url | absolute_url }}">
-  <meta property="og:url" content="{{ page.url | absolute_url }}">
-  <meta property="og:site_name" content="{{ site.title }}">
-  <meta property="og:type" content="website">
-  <meta property="og:title" content="{% if page.title %}{{ page.title }}{% else %}{{ site.title }}{% endif %}">
-  <meta property="og:description" content="{% if page.excerpt %}{{ page.excerpt | strip_html | strip }}{% else %}{{ site.description | strip }}{% endif %}">
+{% include head-seo.html %}
   <meta name="apple-mobile-web-app-title" content="BELLATRIX">
   <link rel="icon" href="{{ '/assets/docs/favicon.png' | relative_url }}" sizes="32x32">
   <link rel="preload" href="{{ '/assets/site/fonts/nunito-latin-400-normal.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>

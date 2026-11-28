@@ -16,6 +16,10 @@
 title: BELLATRIX C# Docs
 # badge on every page heading (shared layout, see _layouts/default.html)
 docs_label: "C# docs"
+# structured data and social cards (_includes/head-seo.html)
+code_repository: "https://github.com/AutomateThePlanet/BELLATRIX"
+programming_language: "C#"
+social_image: "/images/bellatrix_illustration_white.png"
 email: aangelov@bellatrix.solutions
 description: >- # this means to ignore newlines until "baseurl:"
   Here you can find rich documentation about the different features and configurations of Bellatrix Test Framework.
