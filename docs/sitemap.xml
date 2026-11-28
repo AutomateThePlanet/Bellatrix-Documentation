@@ -5,13 +5,13 @@ search_exclude: true
 ---
 {%- comment -%}
 Sitemap built from the navigation in _config.yml (the same list as the page nav), so it lists every page a reader
-can reach: home, each section and each section page. Pages that are not in the navigation (drafts, test pages,
-pages not written for this language yet, the 404 pages) are left out. No plugin: runs on GitHub Pages
+can reach: each section and each section page. Left out: the home page (/ has the same content as /overview/ and
+its canonical points there) and pages that are not in the navigation (drafts, test pages, pages not written for
+this language yet, the 404 pages; head-seo.html marks them noindex). No plugin: runs on GitHub Pages
 (Jekyll 3.x) and Jekyll 4. Same file in the C#, Java and JavaScript docs.
 {%- endcomment -%}
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>{{ '/' | absolute_url | xml_escape }}</loc></url>
 {%- for section in site.navigation %}
   {%- assign navurl = '/' | append: section[0] | append: '/' %}
   {%- assign navpage = site.pages | where: 'url', navurl | first %}

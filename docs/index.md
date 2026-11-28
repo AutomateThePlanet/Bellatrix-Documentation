@@ -1,4 +1,6 @@
 ---
+# same content as /overview/ (the page the navigation links): canonical and og:url point there (_includes/head-seo.html)
+canonical_url: /overview/
 layout: default
 title:  "Overview"
 excerpt: "All You Need to Write Maintainable Regression Tests"

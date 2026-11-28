@@ -57,8 +57,8 @@ sitemap: false
 ## Other BELLATRIX sites
 
 - [BELLATRIX website](https://bellatrix.solutions/): features, AI agent guides, roadmap and release notes ([llms.txt](https://bellatrix.solutions/llms.txt))
-- [Java documentation](https://docs.java.bellatrix.solutions/): BELLATRIX for Java ([llms.txt](https://docs.java.bellatrix.solutions/llms.txt))
-- [TypeScript documentation](https://docs.javascript.bellatrix.solutions/): BELLATRIX for JavaScript / TypeScript ([llms.txt](https://docs.javascript.bellatrix.solutions/llms.txt))
+- [Java documentation](https://docs.java.bellatrix.solutions/overview/): BELLATRIX for Java ([llms.txt](https://docs.java.bellatrix.solutions/llms.txt))
+- [TypeScript documentation](https://docs.javascript.bellatrix.solutions/overview/): BELLATRIX for JavaScript / TypeScript ([llms.txt](https://docs.javascript.bellatrix.solutions/llms.txt))
 - [BELLATRIX on GitHub (C#)](https://github.com/AutomateThePlanet/BELLATRIX): source code and releases of the C# framework
 - [BELLATRIX-Java on GitHub](https://github.com/AutomateThePlanet/BELLATRIX-Java): source code and releases of the Java framework
 - [BELLATRIX-JavaScript on GitHub](https://github.com/AutomateThePlanet/BELLATRIX-JavaScript): source code and releases of the JavaScript / TypeScript framework

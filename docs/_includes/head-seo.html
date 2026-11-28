@@ -2,16 +2,30 @@
 Title, meta description, canonical, Open Graph, Twitter card and JSON-LD structured data (one @graph) for every
 page. Shared by the C#, Java and JavaScript docs; per-site values come from _config.yml (title, description, url,
 code_repository, programming_language, social_image). No plugin: runs on GitHub Pages (Jekyll 3.x) and Jekyll 4.
-- Home page (/): WebSite + Organization.
-- Every other page: TechArticle about the BELLATRIX SoftwareSourceCode + BreadcrumbList (Home > section > page;
-  the section is the first URL segment when it is a navigation key in _config.yml).
-- noindex: front matter `noindex: true` (the 404 pages).
+- Home page (/): WebSite + Organization. Front matter `canonical_url` (index.md: /overview/, the page the
+  navigation links) sets canonical and og:url to that page instead of the page's own URL.
+- Pages in the navigation (_config.yml): TechArticle about the BELLATRIX SoftwareSourceCode + BreadcrumbList
+  (Home > section > page; the section is the first URL segment when it is a navigation key).
+- Pages not in the navigation (nothing links them; drafts, test pages, pages not written for this language yet):
+  robots "noindex, follow" and a WebPage node only. They are also left out of sitemap.xml and the llms files.
+- Front matter `noindex: true` (the 404 pages): robots "noindex", no JSON-LD.
 No dateModified: GitHub Pages (legacy build) has no per-page last-modified date without a plugin.
 {%- endcomment -%}
 {%- assign seo_home = site.url | append: site.baseurl | append: '/' -%}
 {%- assign seo_url = page.url | absolute_url -%}
 {%- assign seo_is_home = false -%}
 {%- if page.url == '/' or page.url == '/index.html' -%}{%- assign seo_is_home = true -%}{%- endif -%}
+{%- if page.canonical_url -%}{%- assign seo_canonical = page.canonical_url | absolute_url -%}{%- else -%}{%- assign seo_canonical = seo_url -%}{%- endif -%}
+{%- assign seo_in_nav = false -%}
+{%- for seo_nav in site.navigation -%}
+  {%- assign seo_nav_url = '/' | append: seo_nav[0] | append: '/' -%}
+  {%- if page.url == seo_nav_url -%}{%- assign seo_in_nav = true -%}{%- break -%}{%- endif -%}
+  {%- for seo_sub in seo_nav[1].submenu -%}
+    {%- assign seo_sub_url = seo_nav_url | append: seo_sub[0] | append: '/' -%}
+    {%- if page.url == seo_sub_url -%}{%- assign seo_in_nav = true -%}{%- break -%}{%- endif -%}
+  {%- endfor -%}
+  {%- if seo_in_nav -%}{%- break -%}{%- endif -%}
+{%- endfor -%}
 {%- if page.excerpt -%}
   {%- assign seo_description = page.excerpt | strip_html | strip_newlines | strip -%}
 {%- else -%}
@@ -45,9 +59,11 @@ No dateModified: GitHub Pages (legacy build) has no per-page last-modified date 
   <meta name="description" content="{{ seo_description | escape }}">
   {%- if page.noindex %}
   <meta name="robots" content="noindex">
+  {%- elsif seo_in_nav == false and seo_is_home == false %}
+  <meta name="robots" content="noindex, follow">
   {%- endif %}
-  <link rel="canonical" href="{{ seo_url }}">
-  <meta property="og:url" content="{{ seo_url }}">
+  <link rel="canonical" href="{{ seo_canonical }}">
+  <meta property="og:url" content="{{ seo_canonical }}">
   <meta property="og:site_name" content="{{ site.title | escape }}">
   <meta property="og:type" content="{% if seo_is_home %}website{% else %}article{% endif %}">
   <meta property="og:title" content="{% if page.title and seo_is_home == false %}{{ page.title | escape }}{% else %}{{ site.title | escape }}{% endif %}">
@@ -75,7 +91,17 @@ No dateModified: GitHub Pages (legacy build) has no per-page last-modified date 
         "inLanguage": "en",
         "publisher": { "@id": "https://www.automatetheplanet.com/#organization" }
       }
-      {%- unless seo_is_home -%},
+      {%- if seo_is_home == false and seo_in_nav == false -%},
+      {
+        "@type": "WebPage",
+        "@id": {{ seo_url | append: '#webpage' | jsonify }},
+        "name": {{ page.title | default: site.title | jsonify }},
+        "description": {{ seo_description | jsonify }},
+        "url": {{ seo_url | jsonify }},
+        "inLanguage": "en",
+        "isPartOf": { "@id": {{ seo_home | append: '#website' | jsonify }} }
+      }
+      {%- elsif seo_in_nav -%},
       {
         "@type": "SoftwareSourceCode",
         "@id": {{ seo_home | append: '#bellatrix' | jsonify }},
@@ -112,7 +138,7 @@ No dateModified: GitHub Pages (legacy build) has no per-page last-modified date 
           {%- endif %}
         ]
       }
-      {%- endunless %}
+      {%- endif %}
     ]
   }
   </script>

@@ -15,7 +15,7 @@ and JavaScript docs; runs on GitHub Pages (Jekyll 3.x) and Jekyll 4.
 
 > {{ site.description | strip_newlines | strip }}
 
-Source: {{ '/' | absolute_url }} (page index: {{ '/llms.txt' | absolute_url }})
+Source: {{ '/overview/' | absolute_url }} (page index: {{ '/llms.txt' | absolute_url }})
 {%- for section in site.navigation %}
   {%- assign navurl = '/' | append: section[0] | append: '/' %}
   {%- assign urls = navurl | split: '|' %}
