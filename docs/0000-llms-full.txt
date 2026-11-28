@@ -1,0 +1,43 @@
+---
+layout: null
+permalink: /llms-full.txt
+search_exclude: true
+sitemap: false
+---
+{%- comment -%}
+Full text of the docs for AI assistants (llmstxt.org llms-full.txt): every page in the navigation (_config.yml), in
+navigation order, as its Markdown source, with HTML comments removed. The file name starts with 0000 on purpose:
+Jekyll renders pages sorted by file name, and page.content of a page that is not rendered yet is still its Markdown
+source (the opposite of assets/docs/zzzz-search-data.json, which needs the rendered HTML). Same file in the C#, Java
+and JavaScript docs; runs on GitHub Pages (Jekyll 3.x) and Jekyll 4.
+{%- endcomment -%}
+# {{ site.title }}
+
+> {{ site.description | strip_newlines | strip }}
+
+Source: {{ '/' | absolute_url }} (page index: {{ '/llms.txt' | absolute_url }})
+{%- for section in site.navigation %}
+  {%- assign navurl = '/' | append: section[0] | append: '/' %}
+  {%- assign urls = navurl | split: '|' %}
+  {%- for sub in section[1].submenu %}
+    {%- assign suburl = navurl | append: sub[0] | append: '/' %}
+    {%- assign urls = urls | push: suburl %}
+  {%- endfor %}
+  {%- for u in urls %}
+    {%- assign p = site.pages | where: 'url', u | first %}
+    {%- if p %}
+      {%- assign parts = p.content | split: '<!--' %}
+      {%- capture body %}{{ parts[0] }}{% for part in parts offset: 1 %}{% assign tail = part | split: '-->' %}{% for t in tail offset: 1 %}{{ t }}{% unless forloop.last %}-->{% endunless %}{% endfor %}{% endfor %}{% endcapture %}
+
+---
+
+# {{ p.title }}
+
+URL: {{ u | absolute_url }}
+{% if p.excerpt %}
+{{ p.excerpt | strip_html | strip_newlines | strip }}
+{% endif %}
+{{ body | strip }}
+    {%- endif %}
+  {%- endfor %}
+{%- endfor %}

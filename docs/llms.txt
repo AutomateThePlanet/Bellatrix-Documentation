@@ -1,0 +1,70 @@
+---
+layout: null
+permalink: /llms.txt
+search_exclude: true
+sitemap: false
+---
+# BELLATRIX C# Documentation
+
+> Documentation of BELLATRIX for C# (.NET). BELLATRIX is an open-source (Apache-2.0), cross-platform test automation framework for web, desktop, mobile (Android and iOS) and API testing, built and maintained by Automate The Planet Ltd. These docs cover installation, starter kits, writing and running tests for each platform, extensibility, product integrations and writing tests with an AI coding agent through the BELLATRIX Agent.
+{%- comment -%} Page lists below are built from the navigation in _config.yml; titles and notes come from each page's front matter (title, excerpt). {%- endcomment %}
+
+## Get started
+{% for section in site.navigation -%}
+{%- if section[0] == 'overview' or section[0] == 'general-information' or section[0] == 'use-with-ai-agents' -%}
+{%- assign navurl = '/' | append: section[0] | append: '/' -%}
+{%- assign p = site.pages | where: 'url', navurl | first -%}
+{%- if p and section[0] != 'general-information' %}
+- [{{ p.title }}]({{ navurl | absolute_url }}): {{ p.excerpt | strip_html | strip_newlines | strip }}
+{%- endif -%}
+{%- for sub in section[1].submenu -%}
+{%- assign suburl = navurl | append: sub[0] | append: '/' -%}
+{%- assign sp = site.pages | where: 'url', suburl | first -%}
+{%- if sp %}
+- [{{ sp.title }}]({{ suburl | absolute_url }}): {{ sp.excerpt | strip_html | strip_newlines | strip }}
+{%- endif -%}
+{%- endfor -%}
+{%- endif -%}
+{%- endfor %}
+{%- for section in site.navigation -%}
+{%- unless section[0] == 'overview' or section[0] == 'general-information' or section[0] == 'use-with-ai-agents' -%}
+{%- if section[1].submenu.size > 0 -%}
+{%- assign navurl = '/' | append: section[0] | append: '/' -%}
+{%- assign p = site.pages | where: 'url', navurl | first %}
+
+## {{ section[1].title }}
+{% if p %}
+- [{{ p.title }}]({{ navurl | absolute_url }}): {{ p.excerpt | strip_html | strip_newlines | strip }}
+{%- endif -%}
+{%- for sub in section[1].submenu -%}
+{%- assign suburl = navurl | append: sub[0] | append: '/' -%}
+{%- assign sp = site.pages | where: 'url', suburl | first -%}
+{%- if sp %}
+- [{{ sp.title }}]({{ suburl | absolute_url }}): {{ sp.excerpt | strip_html | strip_newlines | strip }}
+{%- endif -%}
+{%- endfor -%}
+{%- endif -%}
+{%- endunless -%}
+{%- endfor %}
+
+## BELLATRIX Agent and release notes
+
+- [BELLATRIX Agent documentation](https://bellatrix.solutions/agent/): describe a test in plain language and your AI coding agent (Claude Code, GitHub Copilot, Cursor or another agent) writes and runs the BELLATRIX test through the `bellatrix` CLI
+- [BELLATRIX Agent CLI reference](https://bellatrix.solutions/agent/cli-reference/): commands of the `bellatrix` CLI
+- [BELLATRIX Agent changelog](https://bellatrix.solutions/agent/changelog/): what changed in each BELLATRIX Agent release
+- [BELLATRIX release notes](https://bellatrix.solutions/roadmap/): what is new in each BELLATRIX framework release
+
+## Other BELLATRIX sites
+
+- [BELLATRIX website](https://bellatrix.solutions/): features, AI agent guides, roadmap and release notes ([llms.txt](https://bellatrix.solutions/llms.txt))
+- [Java documentation](https://docs.java.bellatrix.solutions/): BELLATRIX for Java ([llms.txt](https://docs.java.bellatrix.solutions/llms.txt))
+- [TypeScript documentation](https://docs.javascript.bellatrix.solutions/): BELLATRIX for JavaScript / TypeScript ([llms.txt](https://docs.javascript.bellatrix.solutions/llms.txt))
+- [BELLATRIX on GitHub (C#)](https://github.com/AutomateThePlanet/BELLATRIX): source code and releases of the C# framework
+- [BELLATRIX-Java on GitHub](https://github.com/AutomateThePlanet/BELLATRIX-Java): source code and releases of the Java framework
+- [BELLATRIX-JavaScript on GitHub](https://github.com/AutomateThePlanet/BELLATRIX-JavaScript): source code and releases of the JavaScript / TypeScript framework
+- [BELLATRIX-Agent on GitHub](https://github.com/AutomateThePlanet/BELLATRIX-Agent): the open-source `bellatrix` CLI and agent skill templates
+- [Automate The Planet](https://www.automatetheplanet.com/): Automate The Planet Ltd, the company that builds and maintains BELLATRIX
+
+## Optional
+
+- [Full text of these docs]({{ '/llms-full.txt' | absolute_url }}): every page in this file, as Markdown, in navigation order
