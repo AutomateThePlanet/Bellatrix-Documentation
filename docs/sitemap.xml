@@ -1,0 +1,29 @@
+---
+layout: null
+permalink: /sitemap.xml
+search_exclude: true
+---
+{%- comment -%}
+Sitemap built from the navigation in _config.yml (the same list as the page nav), so it lists every page a reader
+can reach: home, each section and each section page. Pages that are not in the navigation (drafts, test pages,
+pages not written for this language yet, the 404 pages) are left out. No plugin: runs on GitHub Pages
+(Jekyll 3.x) and Jekyll 4. Same file in the C#, Java and JavaScript docs.
+{%- endcomment -%}
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>{{ '/' | absolute_url | xml_escape }}</loc></url>
+{%- for section in site.navigation %}
+  {%- assign navurl = '/' | append: section[0] | append: '/' %}
+  {%- assign navpage = site.pages | where: 'url', navurl | first %}
+  {%- if navpage and navpage.sitemap != false %}
+  <url><loc>{{ navurl | absolute_url | xml_escape }}</loc></url>
+  {%- endif %}
+  {%- for sub in section[1].submenu %}
+    {%- assign suburl = navurl | append: sub[0] | append: '/' %}
+    {%- assign subpage = site.pages | where: 'url', suburl | first %}
+    {%- if subpage and subpage.sitemap != false %}
+  <url><loc>{{ suburl | absolute_url | xml_escape }}</loc></url>
+    {%- endif %}
+  {%- endfor %}
+{%- endfor %}
+</urlset>
