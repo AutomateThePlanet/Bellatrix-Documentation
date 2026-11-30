@@ -58,6 +58,18 @@ repo and copy them to the other two. Per-site values live in `docs/_config.yml` 
   `/overview/`: index.md `canonical_url: /overview/` points canonical and og:url there.
   `sitemap.xml` and `0000-llms-full.txt` (shared) and `llms.txt` (per site) are built from `navigation`, so a page
   not in the navigation (and `/`) is in none of them. `robots.txt` (per site) allows all crawlers, AI crawlers by name.
+- Titles, descriptions, cross-language links (`_includes/head-seo.html`): the three docs must not share titles or
+  descriptions. Title = `<page title> in <Platform> Tests - <site.title>` (platform = the section: Web, Android,
+  iOS, Desktop, API; shortened step by step towards 60 characters, a few long Extensibility/Troubleshooting titles
+  stay above); description = the page's `excerpt` + a suffix naming the language (`seo_language` in `_config.yml`)
+  and platform, always 120-155 characters. Front matter `seo_title` / `seo_description` override one page (used for
+  `/`, `/overview/` and where excerpts are copy-pasted; the excerpt itself is visible text, so do not edit it for SEO).
+  The same page on the other language docs is linked with `<link rel="alternate" href=... title="BELLATRIX Java docs
+  (same page)">` (no hreflang: not natural languages), from `docs/_data/seo_alternates.json` (paths in each site's
+  navigation; `seo_site` in `_config.yml` names the current site). After adding, removing or renaming pages in any of
+  the three repos: build all three (`jekyll build` in each `docs/`), then
+  `node tools/gen-seo-alternates.mjs [dir-containing-the-three-repos]` (default: the parent of this repo) rewrites
+  `seo_alternates.json` in all three; commit it in each.
 
 ## Content conventions
 

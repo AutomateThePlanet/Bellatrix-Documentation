@@ -1,4 +1,6 @@
 ---
+seo_title: "BELLATRIX C# Docs: Test Automation Framework"
+seo_description: "Official BELLATRIX C# documentation: build maintainable web, Android, iOS, desktop and API regression tests with Selenium, Appium and Playwright."
 # same content as /overview/ (the page the navigation links): canonical and og:url point there (_includes/head-seo.html)
 canonical_url: /overview/
 layout: default

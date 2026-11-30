@@ -1,4 +1,5 @@
 ---
+seo_description: "Use LLM-powered BELLATRIX C# features in Android tests: find elements by prompt, AI assertions, self-healing locators and smart failure analysis."
 layout: default
 title:  "AI Features in Android Automation"
 excerpt: "Learn how to use the advanced LLM-powered BELLATRIX features such as element finding by prompt, assertions, self-healing, and smart failure analysis."

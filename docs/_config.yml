@@ -19,6 +19,8 @@ docs_label: "C# docs"
 # structured data and social cards (_includes/head-seo.html)
 code_repository: "https://github.com/AutomateThePlanet/BELLATRIX"
 programming_language: "C#"
+seo_site: cs
+seo_language: "C#"
 social_image: "/images/bellatrix_illustration_white.png"
 email: aangelov@bellatrix.solutions
 description: >- # this means to ignore newlines until "baseurl:"

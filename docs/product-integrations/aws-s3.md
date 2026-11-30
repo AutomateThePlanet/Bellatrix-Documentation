@@ -1,4 +1,5 @@
 ---
+seo_description: "Learn to upload, store and download test artifacts such as screenshots and videos in AWS S3 cloud object storage from BELLATRIX C# tests."
 layout: default
 title:  "AWS S3 Cloud Object Storage"
 excerpt: "Learn to store secrets using AWS Secrets Manager integration."

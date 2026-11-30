@@ -1,4 +1,5 @@
 ---
+seo_description: "Overview of BELLATRIX for C#: an open-source test automation framework for web, Android, iOS, desktop and API tests with built-in AI features."
 layout: default
 title:  "Overview"
 excerpt: "All You Need to Write Maintainable Regression Tests"
