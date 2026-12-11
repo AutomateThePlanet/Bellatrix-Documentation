@@ -64,6 +64,12 @@ sitemap: false
 - [BELLATRIX-JavaScript on GitHub](https://github.com/AutomateThePlanet/BELLATRIX-JavaScript): source code and releases of the JavaScript / TypeScript framework
 - [BELLATRIX-Agent on GitHub](https://github.com/AutomateThePlanet/BELLATRIX-Agent): the open-source `bellatrix` CLI and agent skill templates
 - [Automate The Planet](https://www.automatetheplanet.com/): Automate The Planet Ltd, the company that builds and maintains BELLATRIX
+- [Test automation services](https://www.automatetheplanet.com/services/test-automation-and-qa-teams/): Automate The Planet test automation for web, mobile, desktop and API, plus QA engineers who join your team
+- [Trainings](https://www.automatetheplanet.com/trainings/): Automate The Planet trainings in test automation and AI in QA
+- [ServiceNow Test Automation](https://www.automatetheplanet.com/servicenow-test-automation/): BELLATRIX templates for ServiceNow logins, record forms, table views, test data and UI Builder workspaces
+- [NovaWindows Driver](https://www.automatetheplanet.com/novawindows-driver/): Appium driver for UWP, WinForms, WPF and Win32 desktop apps
+- [SPECTRA](https://www.automatetheplanet.com/spectra/): turns your documentation into grounded manual test cases and coverage
+- [Testimize](https://www.automatetheplanet.com/testimize/): generates boundary, pairwise and combinatorial test data
 
 ## Optional
 
