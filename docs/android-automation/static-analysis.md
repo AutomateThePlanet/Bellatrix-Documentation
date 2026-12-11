@@ -43,7 +43,7 @@ You can read more about it [here](https://www.automatetheplanet.com/coding-style
 **StyleCop** is an open source static code analysis tool from Microsoft that checks C# code for conformance to **StyleCop**'s recommended coding styles moreover, a subset of Microsoft's .NET Framework Design Guidelines.
 The StyleCopAnalyzers open source project is similar to **EditorConfig**. It integrates with all versions of Visual Studio. It contains set of style and consistency rules. The code is checked on a build. If some of the rules are violated warning messaged are displayed. This way you can quickly locate the problems and fix them.
 
-You can find more detailed information [here](https://automatetheplanet.com/style-consistency-rules-stylecop/).
+You can find more detailed information [in the StyleCopAnalyzers repository](https://github.com/DotNetAnalyzers/StyleCopAnalyzers).
 
 All projects come with predefined StyleCop rules:
 - **stylecop.json**

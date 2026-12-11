@@ -53,7 +53,8 @@ repo and copy them to the other two. Per-site values live in `docs/_config.yml` 
 - AI / search visibility (no plugins, Jekyll 3 and 4): `_includes/head-seo.html` (shared) writes title, meta
   description, canonical, Open Graph, Twitter card and one JSON-LD `@graph` (WebSite on the home page; TechArticle,
   SoftwareSourceCode and BreadcrumbList on every page; per-site `code_repository`, `programming_language`,
-  `social_image` in `_config.yml`; front matter `noindex: true` adds robots noindex and drops the JSON-LD).
+  `social_image` in `_config.yml`: `/images/og-docs.png`, 1200x630, rebuilt by
+  `node tools/og-image/build-og-image.mjs` from the website logo and the site `title`; front matter `noindex: true` adds robots noindex and drops the JSON-LD).
   A page not in `navigation` gets robots "noindex, follow" and only a WebPage node. `/` has the same content as
   `/overview/`: index.md `canonical_url: /overview/` points canonical and og:url there.
   `sitemap.xml` and `0000-llms-full.txt` (shared) and `llms.txt` (per site) are built from `navigation`, so a page

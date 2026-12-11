@@ -9,3 +9,6 @@ vendor
 
 # tools/code-blocks (npm)
 node_modules/
+
+# local audit output (screenshots, page lists)
+audit-report/

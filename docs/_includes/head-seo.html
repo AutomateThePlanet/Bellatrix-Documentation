@@ -140,6 +140,11 @@ No dateModified: GitHub Pages (legacy build) has no per-page last-modified date 
   <meta property="og:title" content="{% if page.title and seo_is_home == false %}{{ page.title | escape }}{% else %}{{ site.title | escape }}{% endif %}">
   <meta property="og:description" content="{{ seo_description | escape }}">
   <meta property="og:image" content="{{ seo_image }}">
+  {%- if site.social_image_width %}
+  <meta property="og:image:width" content="{{ site.social_image_width }}">
+  <meta property="og:image:height" content="{{ site.social_image_height }}">
+  <meta property="og:image:alt" content="{{ site.title | escape }}">
+  {%- endif %}
   <meta property="og:locale" content="en_US">
   <meta name="twitter:card" content="summary_large_image">
 {%- unless page.noindex %}
