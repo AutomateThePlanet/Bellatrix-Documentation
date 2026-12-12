@@ -41,7 +41,9 @@ kramdown:
   input: GFM
   syntax_highlighter: rouge
 # theme: minima
-# plugins:
+# jekyll-redirect-from is on the GitHub Pages plugin list (redirect_from in front matter)
+plugins:
+  - jekyll-redirect-from
 
 # Exclude from processing.
 # The following items will not be processed, by default. Create a custom list

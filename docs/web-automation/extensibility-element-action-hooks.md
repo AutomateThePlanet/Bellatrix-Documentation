@@ -5,6 +5,8 @@ excerpt: "Learn how to extend BELLATRIX web element controls using element actio
 date:   2021-06-23 06:50:17 +0200
 parent: web-automation
 permalink: /web-automation/extensibility-element-action-hooks/
+redirect_from:
+  - /api-automation/extensibility-element-action-hooks/
 anchors:
   introduction: Introduction
   example: Example
