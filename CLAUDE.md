@@ -62,8 +62,12 @@ repo and copy them to the other two. Per-site values live in `docs/_config.yml` 
 - Titles, descriptions, cross-language links (`_includes/head-seo.html`): the three docs must not share titles or
   descriptions. Title = `<page title> in <Platform> Tests - <site.title>` (platform = the section: Web, Android,
   iOS, Desktop, API; shortened step by step towards 60 characters, a few long Extensibility/Troubleshooting titles
-  stay above); description = the page's `excerpt` + a suffix naming the language (`seo_language` in `_config.yml`)
-  and platform, always 120-155 characters. Front matter `seo_title` / `seo_description` override one page (used for
+  stay above); description = the page's `excerpt`, then only claims
+  that are true for the page: "Includes <language> code examples." only when the page has a code block in the site's
+  language (`seo_language`), otherwise the section sentence ("From the <section> section of the BELLATRIX <docs_label>.")
+  or "Part of the BELLATRIX <docs_label>."; no fixed language/platform suffix. A description still under 120
+  characters gets "Covers <its own H2/H3 headings>." from `docs/_data/seo_covers.json` (build all three sites, then `node
+  tools/gen-seo-covers.mjs [dir-containing-the-three-repos]` and build again). Max 160 characters; nothing the page does not contain. Front matter `seo_title` / `seo_description` override one page (used for
   `/`, `/overview/` and where excerpts are copy-pasted; the excerpt itself is visible text, so do not edit it for SEO).
   The same page on the other language docs is linked with `<link rel="alternate" href=... title="BELLATRIX Java docs
   (same page)">` (no hreflang: not natural languages), from `docs/_data/seo_alternates.json` (paths in each site's
