@@ -1,0 +1,462 @@
+{
+ "/overview/": [
+  "Covers BELLATRIX test automation framework."
+ ],
+ "/general-information/": [
+  "Covers simple installation and running tests through CLI.",
+  "Covers simple installation."
+ ],
+ "/general-information/usage/": [
+  "Covers simple installation, how to use starter kits, release strategy and checking out a specific tag (release version).",
+  "Covers simple installation, how to use starter kits and release strategy.",
+  "Covers simple installation and how to use starter kits.",
+  "Covers simple installation."
+ ],
+ "/general-information/system-requirements/": [
+  "Covers space requirements, supported code editors, other supported editors and SDKs and frameworks prerequisites.",
+  "Covers space requirements, supported code editors and other supported editors.",
+  "Covers space requirements and supported code editors.",
+  "Covers space requirements."
+ ],
+ "/general-information/contributing/": [
+  "Covers contributing to our project, making changes, submitting contributions and code review.",
+  "Covers contributing to our project, making changes and submitting contributions.",
+  "Covers contributing to our project and making changes.",
+  "Covers contributing to our project."
+ ],
+ "/use-with-ai-agents/": [
+  "Covers install the CLI, set up your agent, ask your agent and learn more.",
+  "Covers install the CLI, set up your agent and ask your agent.",
+  "Covers install the CLI and set up your agent.",
+  "Covers install the CLI."
+ ],
+ "/web-automation/": [
+  "Covers wait elements, CookiesService, 30+ web components and web extendability.",
+  "Covers wait elements, CookiesService and 30+ web components.",
+  "Covers wait elements and CookiesService.",
+  "Covers wait elements."
+ ],
+ "/web-automation/control-browser/": [
+  "Covers drivers browsers processes cleanup, configuration and Playwright.",
+  "Covers drivers browsers processes cleanup and configuration.",
+  "Covers drivers browsers processes cleanup."
+ ],
+ "/web-automation/locate-elements/": [
+  "Covers available create methods, CreateByIdEndingWith, CreateByTag and CreateById.",
+  "Covers available create methods, CreateByIdEndingWith and CreateByTag.",
+  "Covers available create methods and CreateByIdEndingWith.",
+  "Covers available create methods."
+ ],
+ "/web-automation/locate-and-wait-elements/": [
+  "Covers all available ToBe methods, ToExists, ToNotExists and ToBeVisible.",
+  "Covers all available ToBe methods, ToExists and ToNotExists.",
+  "Covers all available ToBe methods and ToExists.",
+  "Covers all available ToBe methods."
+ ],
+ "/web-automation/browser-service/": [
+  "Covers Playwright."
+ ],
+ "/web-automation/dialog-service/": [
+  "Covers Playwright."
+ ],
+ "/web-automation/javascript-service/": [
+  "Covers Playwright."
+ ],
+ "/web-automation/interactions-service/": [
+  "Covers Playwright."
+ ],
+ "/web-automation/simple-components/": [
+  "Covers full list of all supported web components."
+ ],
+ "/web-automation/complex-components/": [
+  "Covers tables, general methods, cells’ related methods and rows’ related methods.",
+  "Covers tables, general methods and cells’ related methods.",
+  "Covers tables and general methods.",
+  "Covers tables."
+ ],
+ "/web-automation/angular/": [
+  "Covers configuration, available create methods, CreateByNgBinding and CreateByNgModel.",
+  "Covers configuration, available create methods and CreateByNgBinding.",
+  "Covers configuration and available create methods.",
+  "Covers configuration."
+ ],
+ "/web-automation/page-objects/": [
+  "Covers non-page-object test example, how to create BELLATRIX page object, page object example and actions file.",
+  "Covers non-page-object test example, how to create BELLATRIX page object and page object example.",
+  "Covers non-page-object test example and how to create BELLATRIX page object.",
+  "Covers non-page-object test example."
+ ],
+ "/web-automation/layout-testing/": [
+  "Covers BDD logging, all available layout assertion methods, AssertWidth and AssertHeight.",
+  "Covers BDD logging, all available layout assertion methods and AssertWidth.",
+  "Covers BDD logging and all available layout assertion methods.",
+  "Covers BDD logging."
+ ],
+ "/web-automation/style-testing/": [
+  "Covers advanced usages."
+ ],
+ "/web-automation/troubleshooting-full-page-screenshots-on-fail/": [
+  "Covers configuration."
+ ],
+ "/web-automation/troubleshooting-video-recording/": [
+  "Covers configuration."
+ ],
+ "/web-automation/capture-http-traffic/": [
+  "Covers configuration and Playwright.",
+  "Covers configuration."
+ ],
+ "/web-automation/execute-tests-selenium-grid/": [
+  "Covers configuration and Playwright.",
+  "Covers configuration."
+ ],
+ "/web-automation/execute-tests-saucelabs/": [
+  "Covers configuration and Playwright.",
+  "Covers configuration."
+ ],
+ "/web-automation/execute-tests-browserstack/": [
+  "Covers configuration."
+ ],
+ "/web-automation/execute-tests-crossbrowsertesting/": [
+  "Covers configuration."
+ ],
+ "/web-automation/execute-tests-selenoid/": [
+  "Covers Windows setup and configuration.",
+  "Covers Windows setup."
+ ],
+ "/web-automation/static-analysis/": [
+  "Covers BELLATRIX coding standards modules, .editorconfig and StyleCop.",
+  "Covers BELLATRIX coding standards modules and .editorconfig.",
+  "Covers BELLATRIX coding standards modules."
+ ],
+ "/web-automation/image-recognition/": [
+  "Covers configuration."
+ ],
+ "/web-automation/extensibility-custom-test-workflow-plugins/": [
+  "Covers screenshot and video generation plug-ins."
+ ],
+ "/web-automation/folder-and-file-structure/": [
+  "Covers NuGet dependencies, EditorConfig, StyleCop and test framework settings.",
+  "Covers NuGet dependencies, EditorConfig and StyleCop.",
+  "Covers NuGet dependencies and EditorConfig.",
+  "Covers NuGet dependencies."
+ ],
+ "/web-automation/playwright/": [
+  "Covers asynchronous programming, browser management, services and WebTest.",
+  "Covers asynchronous programming, browser management and services.",
+  "Covers asynchronous programming and browser management.",
+  "Covers asynchronous programming."
+ ],
+ "/web-automation/selenium-vs-playwright/": [
+  "Covers elements and components, HTTP traffic, speed of execution and BrowserContext vs clearing cookies.",
+  "Covers elements and components, HTTP traffic and speed of execution.",
+  "Covers elements and components and HTTP traffic.",
+  "Covers elements and components."
+ ],
+ "/web-automation/shadow-dom/": [
+  "Covers points of concern, BELLATRIX solution and inner logic.",
+  "Covers points of concern and BELLATRIX solution.",
+  "Covers points of concern."
+ ],
+ "/web-automation/ai-features/": [
+  "Covers element finding by prompt, AssertByPrompt and ValidateByPrompt, native self-healing via LLM and smart AI analysis via LLM.",
+  "Covers element finding by prompt, AssertByPrompt and ValidateByPrompt and native self-healing via LLM.",
+  "Covers element finding by prompt and AssertByPrompt and ValidateByPrompt.",
+  "Covers element finding by prompt."
+ ],
+ "/android-automation/": [
+  "Covers additional create methods, screenshots on fail, video recording on fail and common controls.",
+  "Covers additional create methods, screenshots on fail and video recording on fail.",
+  "Covers additional create methods and screenshots on fail.",
+  "Covers additional create methods."
+ ],
+ "/android-automation/control-app/": [
+  "Covers configuration."
+ ],
+ "/android-automation/locate-elements/": [
+  "Covers available create methods, CreateById, CreateByIdContaining and CreateByDescription.",
+  "Covers available create methods, CreateById and CreateByIdContaining.",
+  "Covers available create methods and CreateById.",
+  "Covers available create methods."
+ ],
+ "/android-automation/locate-and-wait-elements/": [
+  "Covers all available ToBe methods, ToExists, ToNotExists and ToBeVisible.",
+  "Covers all available ToBe methods, ToExists and ToNotExists.",
+  "Covers all available ToBe methods and ToExists.",
+  "Covers all available ToBe methods."
+ ],
+ "/android-automation/common-components/": [
+  "Covers full list of all supported Android components."
+ ],
+ "/android-automation/page-objects/": [
+  "Covers non-page-object test example, how to create BELLATRIX page object, page object example and methods file.",
+  "Covers non-page-object test example, how to create BELLATRIX page object and page object example.",
+  "Covers non-page-object test example and how to create BELLATRIX page object.",
+  "Covers non-page-object test example."
+ ],
+ "/android-automation/layout-testing/": [
+  "Covers BDD logging, all available layout assertion methods, AssertWidth and AssertHeight.",
+  "Covers BDD logging, all available layout assertion methods and AssertWidth.",
+  "Covers BDD logging and all available layout assertion methods.",
+  "Covers BDD logging."
+ ],
+ "/android-automation/troubleshooting-screenshots-on-fail/": [
+  "Covers configuration."
+ ],
+ "/android-automation/troubleshooting-video-recording/": [
+  "Covers configuration."
+ ],
+ "/android-automation/execute-tests-saucelabs/": [
+  "Covers configuration."
+ ],
+ "/android-automation/execute-tests-browserstack/": [
+  "Covers configuration."
+ ],
+ "/android-automation/execute-tests-crossbrowsertesting/": [
+  "Covers configuration."
+ ],
+ "/android-automation/static-analysis/": [
+  "Covers BELLATRIX coding standards modules, .editorconfig and StyleCop.",
+  "Covers BELLATRIX coding standards modules and .editorconfig.",
+  "Covers BELLATRIX coding standards modules."
+ ],
+ "/android-automation/extensibility-custom-test-workflow-plugins/": [
+  "Covers screenshot and video generation plug-ins."
+ ],
+ "/android-automation/folder-and-file-structure/": [
+  "Covers NuGet dependencies, EditorConfig, StyleCop and test framework settings.",
+  "Covers NuGet dependencies, EditorConfig and StyleCop.",
+  "Covers NuGet dependencies and EditorConfig.",
+  "Covers NuGet dependencies."
+ ],
+ "/android-automation/ai-features/": [
+  "Covers element finding by prompt & smart scrolling, AssertByPrompt and ValidateByPrompt, native self-healing via LLM and smart AI analysis via LLM.",
+  "Covers element finding by prompt & smart scrolling, AssertByPrompt and ValidateByPrompt and native self-healing via LLM.",
+  "Covers element finding by prompt & smart scrolling and AssertByPrompt and ValidateByPrompt.",
+  "Covers element finding by prompt & smart scrolling."
+ ],
+ "/ios-automation/": [
+  "Covers additional create methods, screenshots on fail, video recording on fail and common controls.",
+  "Covers additional create methods, screenshots on fail and video recording on fail.",
+  "Covers additional create methods and screenshots on fail.",
+  "Covers additional create methods."
+ ],
+ "/ios-automation/control-app/": [
+  "Covers configuration."
+ ],
+ "/ios-automation/locate-elements/": [
+  "Covers available create methods, CreateById, CreateByName and CreateByValueContaining.",
+  "Covers available create methods, CreateById and CreateByName.",
+  "Covers available create methods and CreateById.",
+  "Covers available create methods."
+ ],
+ "/ios-automation/locate-and-wait-elements/": [
+  "Covers all available ToBe methods, ToExists, ToNotExists and ToBeVisible.",
+  "Covers all available ToBe methods, ToExists and ToNotExists.",
+  "Covers all available ToBe methods and ToExists.",
+  "Covers all available ToBe methods."
+ ],
+ "/ios-automation/common-components/": [
+  "Covers full list of all supported iOS components."
+ ],
+ "/ios-automation/page-objects/": [
+  "Covers non-page-object test example, how to create BELLATRIX page object, page object example and actions file.",
+  "Covers non-page-object test example, how to create BELLATRIX page object and page object example.",
+  "Covers non-page-object test example and how to create BELLATRIX page object.",
+  "Covers non-page-object test example."
+ ],
+ "/ios-automation/layout-testing/": [
+  "Covers BDD logging, all available layout assertion methods, AssertWidth and AssertHeight.",
+  "Covers BDD logging, all available layout assertion methods and AssertWidth.",
+  "Covers BDD logging and all available layout assertion methods.",
+  "Covers BDD logging."
+ ],
+ "/ios-automation/troubleshooting-screenshots-on-fail/": [
+  "Covers configuration."
+ ],
+ "/ios-automation/troubleshooting-video-recording/": [
+  "Covers configuration."
+ ],
+ "/ios-automation/execute-tests-saucelabs/": [
+  "Covers configuration."
+ ],
+ "/ios-automation/execute-tests-browserstack/": [
+  "Covers configuration."
+ ],
+ "/ios-automation/execute-tests-crossbrowsertesting/": [
+  "Covers configuration."
+ ],
+ "/ios-automation/static-analysis/": [
+  "Covers BELLATRIX coding standards modules, .editorconfig and StyleCop.",
+  "Covers BELLATRIX coding standards modules and .editorconfig.",
+  "Covers BELLATRIX coding standards modules."
+ ],
+ "/ios-automation/extensibility-custom-test-workflow-plugins/": [
+  "Covers screenshot and video generation plug-ins."
+ ],
+ "/ios-automation/folder-and-file-structure/": [
+  "Covers NuGet dependencies, EditorConfig, StyleCop and test framework settings.",
+  "Covers NuGet dependencies, EditorConfig and StyleCop.",
+  "Covers NuGet dependencies and EditorConfig.",
+  "Covers NuGet dependencies."
+ ],
+ "/ios-automation/ai-features/": [
+  "Covers element finding by prompt, AssertByPrompt and ValidateByPrompt, native self-healing via LLM and smart AI analysis via LLM.",
+  "Covers element finding by prompt, AssertByPrompt and ValidateByPrompt and native self-healing via LLM.",
+  "Covers element finding by prompt and AssertByPrompt and ValidateByPrompt.",
+  "Covers element finding by prompt."
+ ],
+ "/desktop-automation/": [
+  "Covers additional create methods, screenshots on fail, video recording on fail and common controls.",
+  "Covers additional create methods, screenshots on fail and video recording on fail.",
+  "Covers additional create methods and screenshots on fail.",
+  "Covers additional create methods."
+ ],
+ "/desktop-automation/control-app/": [
+  "Covers configuration."
+ ],
+ "/desktop-automation/locate-elements/": [
+  "Covers available create methods, CreateByTag, CreateById and CreateByXpath.",
+  "Covers available create methods, CreateByTag and CreateById.",
+  "Covers available create methods and CreateByTag.",
+  "Covers available create methods."
+ ],
+ "/desktop-automation/locate-and-wait-elements/": [
+  "Covers all available ToBe methods, ToExists, ToNotExists and ToBeVisible.",
+  "Covers all available ToBe methods, ToExists and ToNotExists.",
+  "Covers all available ToBe methods and ToExists.",
+  "Covers all available ToBe methods."
+ ],
+ "/desktop-automation/page-objects/": [
+  "Covers non-page-object test example, how to create BELLATRIX page object, page object example and actions file.",
+  "Covers non-page-object test example, how to create BELLATRIX page object and page object example.",
+  "Covers non-page-object test example and how to create BELLATRIX page object.",
+  "Covers non-page-object test example."
+ ],
+ "/desktop-automation/layout-testing/": [
+  "Covers BDD logging, all available layout assertion methods, AssertWidth and AssertHeight.",
+  "Covers BDD logging, all available layout assertion methods and AssertWidth.",
+  "Covers BDD logging and all available layout assertion methods.",
+  "Covers BDD logging."
+ ],
+ "/desktop-automation/troubleshooting-screenshots-on-fail/": [
+  "Covers configuration."
+ ],
+ "/desktop-automation/troubleshooting-video-recording/": [
+  "Covers configuration."
+ ],
+ "/desktop-automation/static-analysis/": [
+  "Covers BELLATRIX coding standards modules, .editorconfig and StyleCop.",
+  "Covers BELLATRIX coding standards modules and .editorconfig.",
+  "Covers BELLATRIX coding standards modules."
+ ],
+ "/desktop-automation/extensibility-custom-test-workflow-plugins/": [
+  "Covers screenshot and video generation plug-ins."
+ ],
+ "/desktop-automation/folder-and-file-structure/": [
+  "Covers NuGet dependencies, EditorConfig, StyleCop and test framework settings.",
+  "Covers NuGet dependencies, EditorConfig and StyleCop.",
+  "Covers NuGet dependencies and EditorConfig.",
+  "Covers NuGet dependencies."
+ ],
+ "/desktop-automation/ai-features/": [
+  "Covers element finding by prompt, AssertByPrompt and ValidateByPrompt, native self-healing via LLM and smart AI analysis via LLM.",
+  "Covers element finding by prompt, AssertByPrompt and ValidateByPrompt and native self-healing via LLM.",
+  "Covers element finding by prompt and AssertByPrompt and ValidateByPrompt.",
+  "Covers element finding by prompt."
+ ],
+ "/api-automation/": [
+  "Covers assertions, static analysis, load testing and functional testing.",
+  "Covers assertions, static analysis and load testing.",
+  "Covers assertions and static analysis.",
+  "Covers assertions."
+ ],
+ "/api-automation/static-analysis/": [
+  "Covers BELLATRIX coding standards modules, .editorconfig and StyleCop.",
+  "Covers BELLATRIX coding standards modules and .editorconfig.",
+  "Covers BELLATRIX coding standards modules."
+ ],
+ "/api-automation/folder-and-file-structure/": [
+  "Covers NuGet dependencies, EditorConfig, StyleCop and test framework settings.",
+  "Covers NuGet dependencies, EditorConfig and StyleCop.",
+  "Covers NuGet dependencies and EditorConfig.",
+  "Covers NuGet dependencies."
+ ],
+ "/product-integrations/": [
+  "Covers Allure, ReportPortal, Azure DevOps and Jira bug reporting.",
+  "Covers Allure, ReportPortal and Azure DevOps.",
+  "Covers Allure and ReportPortal.",
+  "Covers Allure."
+ ],
+ "/product-integrations/dynamic-test-cases-azuredevops/": [
+  "Covers what a dynamic test case is and configuration.",
+  "Covers what a dynamic test case is."
+ ],
+ "/product-integrations/dynamic-test-cases-qtest/": [
+  "Covers what a dynamic test case is and configuration.",
+  "Covers what a dynamic test case is."
+ ],
+ "/product-integrations/bug-reporting-azuredevops/": [
+  "Covers what automatic bug reporting is and configuration.",
+  "Covers what automatic bug reporting is."
+ ],
+ "/product-integrations/bug-reporting-jira/": [
+  "Covers what automatic bug reporting is and configuration.",
+  "Covers what automatic bug reporting is."
+ ],
+ "/product-integrations/allure-test-results/": [
+  "Covers what Allure is, installation and configuration.",
+  "Covers what Allure is and installation.",
+  "Covers what Allure is."
+ ],
+ "/product-integrations/reportportal-test-results/": [
+  "Covers what ReportPortal is, installation and configuration.",
+  "Covers what ReportPortal is and installation.",
+  "Covers what ReportPortal is."
+ ],
+ "/product-integrations/azuredevops-test-results/": [
+  "Covers what Azure DevOps CI is and configuration.",
+  "Covers what Azure DevOps CI is."
+ ],
+ "/product-integrations/azure-key-vault/": [
+  "Covers what Azure key Vault is and configuration.",
+  "Covers what Azure key Vault is."
+ ],
+ "/product-integrations/computer-vision/": [
+  "Covers what Azure computer Vision is and configuration.",
+  "Covers what Azure computer Vision is."
+ ],
+ "/product-integrations/lighthouse/": [
+  "Covers what Lighthouse is and configuration.",
+  "Covers what Lighthouse is."
+ ],
+ "/product-integrations/aws-rekognition/": [
+  "Covers what AWS rekognition is."
+ ],
+ "/product-integrations/aws-s3/": [
+  "Covers what Amazon S3 is."
+ ],
+ "/product-integrations/aws-secrets-manager/": [
+  "Covers what AWS secrets Manager is."
+ ],
+ "/product-integrations/mailslurp/": [
+  "Covers what mailslurp is."
+ ],
+ "/product-integrations/testmail/": [
+  "Covers what testmail is."
+ ],
+ "/product-integrations/jira-zephyr/": [
+  "Covers what Jira Zephyr is and config.",
+  "Covers what Jira Zephyr is."
+ ],
+ "/product-integrations/twilio/": [
+  "Covers what Twilio is and config.",
+  "Covers what Twilio is."
+ ],
+ "/product-integrations/visual-regression-tracker/": [
+  "Covers what Visual Regression Tracker is and config.",
+  "Covers what Visual Regression Tracker is."
+ ],
+ "/product-integrations/healenium/": [
+  "Covers what Healenium is."
+ ]
+}
