@@ -5,7 +5,7 @@ permalink: /assets/docs/search-data.json
 {%- comment -%}
 Search index, built by Jekyll at build time. Adapted from just-the-docs 0.12.0
 (assets/js/zzzz-search-data.json, MIT, (c) 2016 Patrick Marsceill), the theme the SPECTRA docs use:
-one entry per h2/h3 section of every page (doc = page title, title = section heading, url with #anchor),
+one entry per h2/h3 section of every page in the navigation (doc = page title, title = section heading, url with #anchor),
 plus the page intro. Runs on GitHub Pages (Jekyll 3.x) and Jekyll 4.
 The file name starts with zzzz on purpose: Jekyll renders pages sorted by file name, and page.content
 of a page that is not rendered yet is still Markdown, so the index must be rendered last.
@@ -13,7 +13,18 @@ of a page that is not rendered yet is still Markdown, so the index must be rende
 {
 {%- assign i = 0 -%}
 {%- for page in site.html_pages -%}
-  {%- if page.title and page.search_exclude != true and page.url != '/' and page.url != '/404.html' -%}
+  {%- comment -%} Only pages in the navigation, the same test as _includes/head-seo.html: pages outside it are noindex. {%- endcomment -%}
+  {%- assign in_nav = false -%}
+  {%- for nav in site.navigation -%}
+    {%- assign nav_url = '/' | append: nav[0] | append: '/' -%}
+    {%- if page.url == nav_url -%}{%- assign in_nav = true -%}{%- break -%}{%- endif -%}
+    {%- for sub in nav[1].submenu -%}
+      {%- assign sub_url = nav_url | append: sub[0] | append: '/' -%}
+      {%- if page.url == sub_url -%}{%- assign in_nav = true -%}{%- break -%}{%- endif -%}
+    {%- endfor -%}
+    {%- if in_nav -%}{%- break -%}{%- endif -%}
+  {%- endfor -%}
+  {%- if in_nav and page.title and page.search_exclude != true and page.noindex != true -%}
       {%- assign page_content = page.content -%}
       {%- assign page_content = page_content | replace: '<h2', '<h1' | replace: '</h2', '</h1' | replace: '<h3', '<h1' | replace: '</h3', '</h1' -%}
       {%- assign parts = page_content | split: '<h1' -%}
