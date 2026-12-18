@@ -23,16 +23,14 @@ Example
 ```csharp
 public class DebugLoggingButtonEventHandlers : ButtonEventHandlers
 {
-    protected override void ClickingEventHandler(object sender, ElementActionEventArgs<IOSElement> arg)
+    protected override void ClickingEventHandler(object sender, ComponentActionEventArgs<AppiumElement> arg)
     {
-        DebugLogger.LogInfo($"Before clicking button. Coordinates: 
-				X={arg.component.WrappedComponent.Location.X} Y={arg.component.WrappedComponent.Location.Y}");
+        DebugLogger.LogInfo($"Before clicking button. Coordinates: X={arg.Element.WrappedElement.Location.X} Y={arg.Element.WrappedElement.Location.Y}");
     }
 
-    protected override void ClickedEventHandler(object sender, ElementActionEventArgs<IOSElement> arg)
+    protected override void ClickedEventHandler(object sender, ComponentActionEventArgs<AppiumElement> arg)
     {
-        DebugLogger.LogInfo($"After button clicked. Coordinates: 
-				X={arg.component.WrappedComponent.Location.X} Y={arg.component.WrappedComponent.Location.Y}");
+        DebugLogger.LogInfo($"After button clicked. Coordinates: X={arg.Element.WrappedElement.Location.X} Y={arg.Element.WrappedElement.Location.Y}");
     }
 }
 ```
@@ -42,9 +40,9 @@ public class ElementActionHooksTests : IOSTest
 {
     public override void TestsArrange()
     {
-        App.AddElementEventHandler<DebugLoggingButtonEventHandlers>();
+        App.AddComponentEventHandler<DebugLoggingButtonEventHandlers>();
 
-        App.RemoveElementEventHandler<DebugLoggingButtonEventHandlers>();
+        App.RemoveComponentEventHandler<DebugLoggingButtonEventHandlers>();
     }
 
     [Test]
@@ -62,7 +60,7 @@ Explanations
 ```csharp
 public override void TestsArrange()
 {
-     App.AddElementEventHandler<DebugLoggingButtonEventHandlers>();
+     App.AddComponentEventHandler<DebugLoggingButtonEventHandlers>();
 }
 ```
 Once you have created the **EventHandlers** class, you need to tell BELLATRIX to use it. To do so call the **App** service method.
@@ -70,7 +68,7 @@ Once you have created the **EventHandlers** class, you need to tell BELLATRIX to
 **Note**: *Usually, we add element event handlers in the **AssemblyInitialize** method which is called once for a test run.*
 
 ```csharp
-App.RemoveElementEventHandler<DebugLoggingButtonEventHandlers>();
+App.RemoveComponentEventHandler<DebugLoggingButtonEventHandlers>();
 ```
 If you need to remove it during the run you can use the method bellow.
 

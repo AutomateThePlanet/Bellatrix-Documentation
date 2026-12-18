@@ -23,14 +23,14 @@ Example
 ```csharp
 public class DebugLoggingButtonEventHandlers : ButtonEventHandlers
 {
-    protected override void ClickingEventHandler(object sender, ElementActionEventArgs<AndroidElement> arg)
+    protected override void ClickingEventHandler(object sender, ComponentActionEventArgs<AppiumElement> arg)
     {
-        DebugLogger.LogInfo($"Before clicking button. Coordinates: X={arg.component.WrappedComponent.Location.X} Y={arg.component.WrappedComponent.Location.Y}");
+        DebugLogger.LogInfo($"Before clicking button. Coordinates: X={arg.Element.WrappedElement.Location.X} Y={arg.Element.WrappedElement.Location.Y}");
     }
 
-    protected override void ClickedEventHandler(object sender, ElementActionEventArgs<AndroidElement> arg)
+    protected override void ClickedEventHandler(object sender, ComponentActionEventArgs<AppiumElement> arg)
     {
-        DebugLogger.LogInfo($"After button clicked. Coordinates: X={arg.component.WrappedComponent.Location.X} Y={arg.component.WrappedComponent.Location.Y}");
+        DebugLogger.LogInfo($"After button clicked. Coordinates: X={arg.Element.WrappedElement.Location.X} Y={arg.Element.WrappedElement.Location.Y}");
     }
 }
 ```

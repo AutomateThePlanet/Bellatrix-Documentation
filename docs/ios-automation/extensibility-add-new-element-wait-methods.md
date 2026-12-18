@@ -18,8 +18,8 @@ Example
 -------
 ```csharp
 public class WaitHaveSpecificContentStrategy<TDriver, TDriverElement> : WaitStrategy<TDriver, TDriverElement>
-    where TDriver : IOSDriver<TDriverElement>
-    where TDriverElement : AppiumWebElement
+    where TDriver : AppiumDriver
+    where TDriverElement : AppiumElement
 {
     private readonly string _elementContent;
 
@@ -27,7 +27,7 @@ public class WaitHaveSpecificContentStrategy<TDriver, TDriverElement> : WaitStra
         : base(timeoutInterval, sleepInterval)
     {
         _elementContent = elementContent;
-        TimeoutInterval = timeoutInterval ?? Bellatrix.ConfigurationService.GetSection<MobileSettings>().ElementToHaveContentTimeout;
+        TimeoutInterval = timeoutInterval ?? Bellatrix.ConfigurationService.GetSection<MobileSettings>().TimeoutSettings.ElementToHaveContentTimeout;
     }
 
     public override void WaitUntil<TBy>(TBy by) => WaitUntil(ElementHasSpecificContent(WrappedWebDriver, by), TimeoutInterval, SleepInterval);
@@ -40,7 +40,7 @@ public class WaitHaveSpecificContentStrategy<TDriver, TDriverElement> : WaitStra
             try
             {
                 var element = by.FindElement(searchContext);
-                return component.Text == _elementContent;
+                return element.Text == _elementContent;
             }
             catch (NoSuchElementException)
             {
