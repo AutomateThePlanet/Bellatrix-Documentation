@@ -17,7 +17,7 @@ Imagine that you want to create a new locator for finding all elements with ID s
 Example
 -------
 ```csharp
-public class FindIdStartingWithStrategy : FindStrategy<AndroidDriver<AndroidElement>, AndroidElement>
+public class FindIdStartingWithStrategy : FindStrategy<AndroidDriver, AppiumElement>
 {
     private readonly string _locatorValue;
 
@@ -27,24 +27,24 @@ public class FindIdStartingWithStrategy : FindStrategy<AndroidDriver<AndroidElem
         _locatorValue = $"new UiSelector().resourceIdMatches(\"{Value}.*\");";
     }
 
-    public override AndroidElement FindElement(AndroidDriver<AndroidElement> searchContext)
+    public override AppiumElement FindElement(AndroidDriver searchContext)
     {
-        return searchContext.FindElementByAndroidUIAutomator(_locatorValue);
+        return searchContext.FindElement(MobileBy.AndroidUIAutomator(_locatorValue));
     }
 
-    public override IEnumerable<AndroidElement> FindAllElements(AndroidDriver<AndroidElement> searchContext)
+    public override IEnumerable<AppiumElement> FindAllElements(AndroidDriver searchContext)
     {
-        return searchContext.FindElementsByAndroidUIAutomator(_locatorValue);
+        return searchContext.FindElements(MobileBy.AndroidUIAutomator(_locatorValue));
     }
 
-    public override AppiumWebElement FindElement(AndroidElement element)
+    public override AppiumElement FindElement(AppiumElement element)
     {
-        return component.FindElementByAndroidUIAutomator(_locatorValue);
+        return element.FindElement(MobileBy.AndroidUIAutomator(_locatorValue));
     }
 
-    public override IEnumerable<AppiumWebElement> FindAllElements(AndroidElement element)
+    public override IEnumerable<AppiumElement> FindAllElements(AppiumElement element)
     {
-        return component.FindElementsByAndroidUIAutomator(_locatorValue);
+        return element.FindElements(MobileBy.AndroidUIAutomator(_locatorValue));
     }
 
     public override string ToString()
@@ -55,27 +55,27 @@ public class FindIdStartingWithStrategy : FindStrategy<AndroidDriver<AndroidElem
 ```
 We override all available methods and use UIAutomator regular expression for finding an element with ID starting with.
 
-To ease the usage of the locator, we need to create an extension methods for ComponentCreateService and Element classes.
+To ease the usage of the locator, we need to create an extension methods for ComponentCreateService and Component classes.
 
 ```csharp
 public static class ComponentRepositoryExtensions
 {
     public static TComponent CreateByIdStartingWith<TComponent>(this ComponentCreateService repo, string id)
-        where TComponent : Component<AndroidDriver<AndroidElement>, AndroidElement> => repo.Create<TComponent, FindIdStartingWithStrategy, AndroidDriver<AndroidElement>, AndroidElement>(new FindIdStartingWithStrategy(id));
+        where TComponent : Component<AndroidDriver, AppiumElement> => repo.Create<TComponent, FindIdStartingWithStrategy, AndroidDriver, AppiumElement>(new FindIdStartingWithStrategy(id));
 
-    public static ComponentsList<TComponent, FindIdStartingWithStrategy, AndroidDriver<AndroidElement>, AndroidElement> CreateAllByIdStartingWith<TComponent>(this ComponentCreateService repo, string id)
-        where TComponent : Component<AndroidDriver<AndroidElement>, AndroidElement> => new ComponentsList<TComponent, FindIdStartingWithStrategy, AndroidDriver<AndroidElement>, AndroidElement>(new FindIdStartingWithStrategy(id), null);
+    public static ComponentsList<TComponent, FindIdStartingWithStrategy, AndroidDriver, AppiumElement> CreateAllByIdStartingWith<TComponent>(this ComponentCreateService repo, string id)
+        where TComponent : Component<AndroidDriver, AppiumElement> => new ComponentsList<TComponent, FindIdStartingWithStrategy, AndroidDriver, AppiumElement>(new FindIdStartingWithStrategy(id), null);
 }
 ```
 
 ```csharp
 public static class ComponentCreateExtensions
 {
-    public static TComponent CreateByIdStartingWith<TComponent>(this Element<AndroidDriver<AndroidElement>, AndroidElement> element, string id)
-        where TComponent : Component<AndroidDriver<AndroidElement>, AndroidElement> => App.Components.Create<TComponent, FindIdStartingWithStrategy>(new FindIdStartingWithStrategy(id));
+    public static TComponent CreateByIdStartingWith<TComponent>(this Component<AndroidDriver, AppiumElement> element, string id)
+        where TComponent : Component<AndroidDriver, AppiumElement> => element.Create<TComponent, FindIdStartingWithStrategy>(new FindIdStartingWithStrategy(id));
 
-    public static ComponentsList<TComponent, FindIdStartingWithStrategy, AndroidDriver<AndroidElement>, AndroidElement> CreateAllByIdStartingWith<TComponent>(this Element<AndroidDriver<AndroidElement>, AndroidElement> element, string id)
-        where TComponent : Component<AndroidDriver<AndroidElement>, AndroidElement> => new ComponentsList<TComponent, FindIdStartingWithStrategy, AndroidDriver<AndroidElement>, AndroidElement>(new FindIdStartingWithStrategy(id), component.WrappedElement);
+    public static ComponentsList<TComponent, FindIdStartingWithStrategy, AndroidDriver, AppiumElement> CreateAllByIdStartingWith<TComponent>(this Component<AndroidDriver, AppiumElement> element, string id)
+        where TComponent : Component<AndroidDriver, AppiumElement> => new ComponentsList<TComponent, FindIdStartingWithStrategy, AndroidDriver, AppiumElement>(new FindIdStartingWithStrategy(id), element.WrappedElement);
 }
 ```
 
@@ -99,7 +99,7 @@ namespace Bellatrix.Mobile.Android.GettingStarted
         [Test]
         public void ButtonClicked_When_CallClickMethod()
         {
-            var button = App.Components.CreateByIdStaringWith<Button>("button");
+            var button = App.Components.CreateByIdStartingWith<Button>("button");
 
             button.Click();
         }
@@ -113,5 +113,5 @@ using Bellatrix.Mobile.Android.GettingStarted.ExtensionMethodsLocators;
 ```
 After that, you can use the new locator as it was originally part of BELLATRIX.
 ```csharp
-var button = App.Components.CreateByIdStaringWith<Button>("button");
+var button = App.Components.CreateByIdStartingWith<Button>("button");
 ```

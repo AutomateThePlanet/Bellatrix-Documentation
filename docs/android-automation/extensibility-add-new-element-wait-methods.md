@@ -18,8 +18,8 @@ Example
 -------
 ```csharp
 public class WaitToHaveSpecificContentStrategy<TDriver, TDriverElement> : WaitStrategy<TDriver, TDriverElement>
-    where TDriver : AppiumDriver<TDriverElement>
-    where TDriverElement : AppiumWebElement
+    where TDriver : AppiumDriver
+    where TDriverElement : AppiumElement
 {
     private readonly string _elementContent;
 
@@ -27,7 +27,7 @@ public class WaitToHaveSpecificContentStrategy<TDriver, TDriverElement> : WaitSt
         : base(timeoutInterval, sleepInterval)
     {
         _elementContent = elementContent;
-        TimeoutInterval = timeoutInterval ?? ConfigurationService.GetSection<MobileSettings>().ElementToHaveContentTimeout;
+        TimeoutInterval = timeoutInterval ?? ConfigurationService.GetSection<MobileSettings>().TimeoutSettings.ElementToHaveContentTimeout;
     }
 
     public override void WaitUntil<TBy>(TBy by)

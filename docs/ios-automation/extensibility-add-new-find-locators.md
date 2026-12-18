@@ -17,7 +17,7 @@ Imagine that you want to create a new locator for finding all elements with name
 Example
 -------
 ```csharp
-public class NameStartingWithFindStrategy : FindStrategy<IOSDriver<IOSElement>, IOSElement>
+public class NameStartingWithFindStrategy : FindStrategy<IOSDriver, AppiumElement>
 {
     private readonly string _locatorValue;
 
@@ -27,24 +27,24 @@ public class NameStartingWithFindStrategy : FindStrategy<IOSDriver<IOSElement>, 
         _locatorValue = $"//*[starts-with(@name, '{Value}')]";
     }
 
-    public override IOSElement FindElement(IOSDriver<IOSElement> searchContext)
+    public override AppiumElement FindElement(IOSDriver searchContext)
     {
-        return searchContext.FindElementByXPath(_locatorValue);
+        return searchContext.FindElement(MobileBy.XPath(_locatorValue));
     }
 
-    public override IEnumerable<IOSElement> FindAllElements(IOSDriver<IOSElement> searchContext)
+    public override IEnumerable<AppiumElement> FindAllElements(IOSDriver searchContext)
     {
-        return searchContext.FindElementsByXPath(_locatorValue);
+        return searchContext.FindElements(MobileBy.XPath(_locatorValue));
     }
 
-    public override AppiumWebElement FindElement(IOSElement element)
+    public override AppiumElement FindElement(AppiumElement element)
     {
-        return component.FindElementByXPath(_locatorValue);
+        return element.FindElement(MobileBy.XPath(_locatorValue));
     }
 
-    public override IEnumerable<AppiumWebElement> FindAllElements(IOSElement element)
+    public override IEnumerable<AppiumElement> FindAllElements(AppiumElement element)
     {
-        return component.FindElementsByXPath(_locatorValue);
+        return element.FindElements(MobileBy.XPath(_locatorValue));
     }
 
     public override string ToString()
@@ -55,27 +55,27 @@ public class NameStartingWithFindStrategy : FindStrategy<IOSDriver<IOSElement>, 
 ```
 We override all available methods and use XPath expression for finding an element with name starting with.
 
-To ease the usage of the locator, we need to create an extension methods for ComponentCreateService and Element classes.
+To ease the usage of the locator, we need to create an extension methods for ComponentCreateService and Component classes.
 
 ```csharp
 public static class ComponentRepositoryExtensions
 {
     public static TComponent CreateByNameStartingWith<TComponent>(this ComponentCreateService repo, string id)
-        where TComponent : Component<IOSDriver<IOSElement>, IOSElement> => repo.Create<TComponent, NameStartingWithFindStrategy, IOSDriver<IOSElement>, IOSElement>(new NameStartingWithFindStrategy(id));
+        where TComponent : Component<IOSDriver, AppiumElement> => repo.Create<TComponent, NameStartingWithFindStrategy, IOSDriver, AppiumElement>(new NameStartingWithFindStrategy(id));
 
-    public static ComponentsList<TComponent, NameStartingWithFindStrategy, IOSDriver<IOSElement>, IOSElement> CreateAllByNameStartingWith<TComponent>(this ComponentCreateService repo, string id)
-        where TComponent : Component<IOSDriver<IOSElement>, IOSElement> => new ComponentsList<TComponent, NameStartingWithFindStrategy, IOSDriver<IOSElement>, IOSElement>(new NameStartingWithFindStrategy(id), null);
+    public static ComponentsList<TComponent, NameStartingWithFindStrategy, IOSDriver, AppiumElement> CreateAllByNameStartingWith<TComponent>(this ComponentCreateService repo, string id)
+        where TComponent : Component<IOSDriver, AppiumElement> => new ComponentsList<TComponent, NameStartingWithFindStrategy, IOSDriver, AppiumElement>(new NameStartingWithFindStrategy(id), null);
 }
 ```
 
 ```csharp
 public static class ComponentCreateExtensions
 {
-    public static TComponent CreateByNameStartingWith<TComponent>(this Element<IOSDriver<IOSElement>, IOSElement> element, string id)
-        where TComponent : Component<IOSDriver<IOSElement>, IOSElement> => App.Components.Create<TComponent, NameStartingWithFindStrategy>(new NameStartingWithFindStrategy(id));
+    public static TComponent CreateByNameStartingWith<TComponent>(this Component<IOSDriver, AppiumElement> element, string id)
+        where TComponent : Component<IOSDriver, AppiumElement> => element.Create<TComponent, NameStartingWithFindStrategy>(new NameStartingWithFindStrategy(id));
 
-    public static ComponentsList<TComponent, NameStartingWithFindStrategy, IOSDriver<IOSElement>, IOSElement> CreateAllByNameStartingWith<TComponent>(this Element<IOSDriver<IOSElement>, IOSElement> element, string id)
-        where TComponent : Component<IOSDriver<IOSElement>, IOSElement> => new ComponentsList<TComponent, NameStartingWithFindStrategy, IOSDriver<IOSElement>, IOSElement>(new NameStartingWithFindStrategy(id), component.WrappedElement);
+    public static ComponentsList<TComponent, NameStartingWithFindStrategy, IOSDriver, AppiumElement> CreateAllByNameStartingWith<TComponent>(this Component<IOSDriver, AppiumElement> element, string id)
+        where TComponent : Component<IOSDriver, AppiumElement> => new ComponentsList<TComponent, NameStartingWithFindStrategy, IOSDriver, AppiumElement>(new NameStartingWithFindStrategy(id), element.WrappedElement);
 }
 ```
 

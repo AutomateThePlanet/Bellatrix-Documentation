@@ -35,12 +35,12 @@ BELLATRIX allows you to locate web elements directly by describing them in natur
 **Example Usage:**
 ```csharp
 // Find by prompt – human-style instruction:
-var addToCart = driver.FindElementByPrompt("find Add to cart anchor under 'Falcon 9' item");
+var addToCart = App.Components.CreateByPrompt<Anchor>("find Add to cart anchor under 'Falcon 9' item");
 addToCart.Click();
 
 // Fallback to locator cache and self-healing
-var checkbox = driver.FindElementByPrompt("find out of stock checkbox label under in stock, two elements are returned return the second one");
-checkbox.Click();
+var checkbox = App.Components.CreateByPrompt<CheckBox>("find out of stock checkbox under in stock, two elements are returned return the second one");
+checkbox.Check();
 ```
 
 **How it works:**
@@ -61,7 +61,7 @@ If you enable `shouldIndexPageObjects` in the settings, all POMs are indexed in 
 
 To trigger indexing, call:
 ```csharp
-WebDriverAiExtensions.IndexAllPageObjects();
+PageObjectsIndexer.IndexAllPageObjects();
 ```
 You should re-run indexing if you change or add new PageObjects.
 
@@ -71,10 +71,7 @@ Write human-readable assertions or validations describing expected UI state, usi
 
 **Example Usage:**
 ```csharp
-// Using NUnit extension:
-driver.AssertByPrompt("the 'Out Of Stock' checkbox is checked");
-
-// Using Bellatrix ValidateByPrompt (fluent style):
+// Add: using static Bellatrix.AiValidator;
 ValidateByPrompt("validate that view cart button is visible");
 ValidateByPrompt("validate that the total is 54 euro and the vat is 9 euro and -5 coupon applied and exactly 1 item added");
 ```
@@ -182,7 +179,7 @@ All main AI features are controlled in **`testFrameworkSettings.Debug.json`** un
   "localCacheConnectionString": "env_LocalCacheConnectionString",
   "localCacheProjectName": "web_getting_started",
   "shouldIndexPageObjects": false,
-  "pageObjectFilesPath": "40. Prompts Support\Pages",
+  "pageObjectFilesPath": "40. Prompts Support\\Pages",
   "memoryIndex": "PageObjects",
   "resetIndexEverytime": false,
   "locatorRetryAttempts": 5,
@@ -235,6 +232,6 @@ BELLATRIX fully supports Shadow DOM automation, including:
 
 **How it works:**  
 - Shadow DOM roots and element structure are parsed and included in the JSON DOM summary.
-- You can use `FindElementByPrompt` to locate any element, even in deeply nested Shadow DOM scenarios.
+- You can use `CreateByPrompt` to locate any element, even in deeply nested Shadow DOM scenarios.
 
 Refer to [shadow-dom.md](/web-automation/shadow-dom/) for deep technical details.
