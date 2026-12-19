@@ -8,13 +8,13 @@ parent: web-automation
 permalink: /web-automation/ai-features/
 anchors:  
   overview: Overview  
-  element-finding: Element Finding by Prompt  
-  assert-validate: AI Assertions and Validations  
-  self-healing: Native Self-Healing via LLM  
-  smart-analysis: Smart AI Analysis  
-  configuration: Configuration and Settings  
-  troubleshooting: Troubleshooting & Examples  
-  shadow-dom: Shadow DOM Support  
+  element-finding-by-prompt: Element Finding by Prompt  
+  assertbyprompt-and-validatebyprompt: AI Assertions and Validations  
+  native-self-healing-via-llm: Native Self-Healing via LLM  
+  smart-ai-analysis-via-llm: Smart AI Analysis  
+  configuration-and-settings: Configuration and Settings  
+  troubleshooting--examples: Troubleshooting & Examples  
+  shadow-dom-support: Shadow DOM Support  
 ---
 
 Overview
@@ -43,10 +43,31 @@ var checkbox = driver.FindElementByPrompt("find out of stock checkbox label unde
 checkbox.Click();
 ```
 
-**How it works:**
+**How it works** (BELLATRIX Selenium and BELLATRIX Playwright):
 - The framework queries the vector database for known PageObject summaries and tries to map your prompt to a known locator.
-- If no known locator is found, or if it fails, the system generates a new XPath using LLM, based on the current DOM summary.
-- A cache mechanism stores successful prompt-locator pairs for faster and more robust future runs.
+- If no known locator is found, or if it fails, BELLATRIX checks the locator cache. The candidates cached for the same project, page and instruction are checked on the live page again, and no model is called when one of them still works.
+- Otherwise the LLM gets a snapshot of the page and proposes the locators of the element. The first candidate that passes the checks below is used and cached.
+
+**The lines snapshot**
+The LLM does not get the full DOM. It gets a snapshot with one line for each visible element of the page. A line has a reference (such as `n12`) and the attributes that identify the element: `data-testid`, `aria-label`, `role`, `name`, `placeholder`, a static `id`, readable classes, and its text. Generated ids, classes and hashes are already removed. An element inside a shadow root is marked with its shadow hosts (`[S:host>host]`).
+
+**Ranked locator candidates**
+The model answers with the reference of the line it chose and up to 3 locator candidates for that element, best first:
+1. CSS on `data-testid`, `data-test` or `data-qa`.
+2. CSS on the role or the `aria-label`, and on other stable attributes such as a static id, name, placeholder or type.
+3. Other CSS.
+4. XPath, last.
+
+For an element in a shadow root the candidates are CSS only, together with the selectors of its shadow hosts.
+
+**Live validation**
+BELLATRIX does not trust the answer. Every candidate must pass these checks before it is used or cached. The last two run on the live page:
+- **Not volatile**: it is not built on a generated id, class or text.
+- **Not positional and not state-based**: no `nth-child`, `[2]` or `last()`, and no `checked`, `disabled`, `value` or `is-active`.
+- **Unique**: it finds exactly one element, in its own search context (for a shadow root, each host is looked up in its own root).
+- **On target**: when the model named the line, the element that is found is that element.
+
+The candidates that fail a check are rejected. If all of them fail, the reasons are sent back to the model and it is asked again. When no candidate passes, BELLATRIX reports that no element was found for the instruction (a `NotFoundException` in Selenium, an `ArgumentException` in Playwright).
 
 **Prompt-driven indexing of Page Objects**
 If you enable `shouldIndexPageObjects` in the settings, all POMs are indexed in Qdrant for RAG-based mapping. This increases accuracy and speeds up element resolution.
@@ -92,11 +113,12 @@ ValidateByPrompt("validate that the total is 54 euro and the vat is 9 euro and -
 
 Native Self-Healing via LLM
 --------
-When a locator fails (due to UI or DOM changes), BELLATRIX automatically:
-1. Compares the last known working page snapshot with the current one.
-2. Uses the LLM to generate a new XPath from the detected DOM differences.
-3. Retries the action with the healed locator (the fallback is **not** saved permanently, only used for the current run).
-4. Logs the attempted healing process and result.
+When self-healing is enabled, BELLATRIX remembers every element it finds: the locator, the page and what the element looked like (its line of the snapshot). When a locator later fails (due to UI or DOM changes), BELLATRIX automatically:
+1. Tries the locator candidates that are already saved for the element, if there are any. They are checked on the live page and **no model is called** when one of them works.
+2. If none of them works, asks the LLM. It gets the old line of the element and only the lines of the current page that look most like it, not two whole snapshots. The answer is validated in the same way as in the element finding (up to 3 ranked candidates, unique, not volatile).
+3. Retries the action with the first healed candidate. Your test code is **not** changed.
+4. Saves the working candidates, so the next time the same element breaks it is healed from them without calling the model.
+5. Logs the healing process and result.
 
 
 **Trigger conditions:**  
@@ -212,29 +234,41 @@ docker-compose -f docker-compose.local_cache_postgres.yml up -d
   - `LocalCacheConnectionString`
 
 **DB Caching Mechanism:**  
-- Successfully resolved locators for prompts are stored locally in the cache.
+- Successfully resolved locators for prompts are stored locally in the cache, as the ordered candidates of the instruction.
+- An entry is identified by the project (`localCacheProjectName`), the page URL and the instruction. The URL is normalized: its query string and fragment are dropped, the host is lower case and a trailing slash does not matter. The same page with another query string uses the same entry.
+- The saved candidates are checked on the live page again every time they are used. When none of them works anymore, the entry is removed and the model is asked again.
 - This allows re-use and "self-healing" between runs – no repeated AI calls for the same instruction if the locator didn’t change.
 - The cache is resettable per project via `localCacheProjectName`.
+- The self-healing data is saved per project, page and locator.
+
+**Old cache tables:**  
+The format of the cache tables `LocatorCache` and `SelfHealingLocators` is different from the one of the earlier BELLATRIX versions. BELLATRIX does not change or drop your tables. When it finds tables in the old format, it logs an error when the cache database is opened in the test run, and it stops using the database: nothing is read from it or written to it, and the locator caching and the self-healing are disabled. To fix it, drop the tables `LocatorCache`, `SelfHealingLocators` and `SmartTestExecutions` (or the whole database) once. The next run creates them again.
 
 Troubleshooting & Examples
 --------
-- If a test heals itself, you will see log entries such as:
+- When an element is found by prompt, you will see log entries such as:
   - `⚠️ RAG-located element not present. Trying cached selectors...`
-  - `🧠 Caching new selector for 'find 'Saturn V' quantity number input': //input[@id='quantity_6836c067a6729']`
-  - `✅ Using cached selector.`
+  - `🧠 Caching 2 new selector(s) for 'find 'Saturn V' quantity number input', first: css [data-testid='quantity']`
+  - `✅ Using cached selector css [data-testid='quantity'].`
+- If a test heals itself, you will see log entries such as:
+  - `⚠️ Element not found with locator: ... Attempting self-heal...`
+  - `🧠 Healed ... from the saved locator candidates.`
+  - `🧠 Using AI-suggested fallback locator. Original not updated.`
+- A candidate that is rejected is logged with the reason, for example `matched 2 elements, not one` or `built on a generated id, class or text`.
 
 - If healing fails, smart AI analysis explains exactly why, and what to do next.
 - You can use the provided standard output and AI analysis blocks as templates for what to expect.
 
 Shadow DOM Support
 --------
-BELLATRIX fully supports Shadow DOM automation, including:
-- Locating elements in nested shadow roots by prompt, XPath, or CSS.
-- AI-based smart failure analysis and healing inside Shadow DOM elements.
-- The prompt-driven locator logic works seamlessly inside and outside shadow trees.
+BELLATRIX supports Shadow DOM automation, including:
+- Locating elements in nested shadow roots by prompt, or by CSS with a **ShadowRoot** component for each nesting level. XPath is not supported inside a shadow root.
+- Healing of elements inside Shadow DOM.
+- The prompt-driven locator logic works inside and outside shadow trees.
 
 **How it works:**  
-- Shadow DOM roots and element structure are parsed and included in the JSON DOM summary.
+- The elements of the open shadow roots are included in the page snapshot. The line of such an element shows its shadow hosts, for example `[S:app-shell>settings-panel]`.
+- For an element in a shadow root the model proposes CSS candidates only. A candidate lists the selectors of the shadow hosts, outermost first, and its CSS selector is relative to the innermost shadow root. An XPath candidate is rejected there.
 - You can use `FindElementByPrompt` to locate any element, even in deeply nested Shadow DOM scenarios.
 
 Refer to [shadow-dom.md](/web-automation/shadow-dom/) for deep technical details.

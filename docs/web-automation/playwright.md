@@ -57,6 +57,21 @@ Components
 ------------
 As with BELLATRIX Selenium module, components offer more specific API for the most common HTML elements. For example, HTML element of type Span shouldn't be clickable, in most cases. Components narrow down the available actions you can perform agains the element, and expose convenient properties for the available attributes of the elements.
 
+**GetAttribute** works like in the BELLATRIX Selenium module and follows the WebDriver rule. It returns the current value of the DOM property with the same name when the element has a simple one, and otherwise the attribute from the markup:
+- For a property with a text or number value, you get the property value as text. For example `value` is what is in the field after typing, and `size`, `rows` and `cols` have their default values even if there is no such attribute in the markup.
+- For a boolean property (such as `checked` or `disabled`) you get `"true"`, or `null` when it is false.
+- When the element has no such property, you get the attribute, or `null` when there is no such attribute.
+
+```csharp
+var searchField = App.Components.CreateById<TextField>("search");
+searchField.SetText("BELLATRIX");
+
+string typed = searchField.GetAttribute("value");                  // "BELLATRIX": the property, after typing
+string inMarkup = searchField.WrappedElement.GetAttribute("value"); // the markup attribute, as Playwright returns it
+```
+
+The native Playwright `GetAttribute`, which returns only the markup attribute, is still available through **WrappedElement**.
+
 Logging
 ------------
 BELLATRIX has built-in logic for logging every action performed against the elements. Once the test finishes, you can trace back every step of the test.

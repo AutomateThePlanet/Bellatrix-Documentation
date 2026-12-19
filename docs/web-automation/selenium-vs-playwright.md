@@ -27,6 +27,8 @@ Playwright's **ElementHandle** class is more similar to Selenium's **WebElement*
 
 So, in summary, native Playwright is more stable than native Selenium, unless you build a custom logic to handle all of the different variables, such as: waiting for the element to be visible, waiting for the element to be enabled, generally finding the element again every time you try to perform actions against it, etc. Bellatrix does that under-the-hood, for your convenience. When it comes to actions related to the elements, there is no significant difference between the two modules.
 
+In both modules the **GetAttribute** method of the components follows the WebDriver rule: it returns the current value of the DOM property when the element has a simple one, and otherwise the markup attribute. In BELLATRIX Playwright you can still call the native Playwright method, which reads only the markup attribute, through **WrappedElement**.
+
 Even though they are quite similar in their inner logic, it is assumed that Bellatrix Playwright is more stable in this specific aspect and thus -- more reliable than Bellatrix Selenium.
 
 HTTP Traffic
