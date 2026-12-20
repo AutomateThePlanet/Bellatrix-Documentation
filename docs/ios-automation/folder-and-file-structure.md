@@ -20,19 +20,16 @@ Find detailed information about what each empty project contains or should conta
 NuGet Dependencies
 ------------------
 ```xml
-<PackageReference Include="Microsoft.Extensions.Configuration" Version="2.0.2" />
-<PackageReference Include="Microsoft.Extensions.Configuration.Binder" Version="2.0.2" />
-<PackageReference Include="Microsoft.Extensions.Configuration.Json" Version="2.0.2" />
-<PackageReference Include="Microsoft.NET.Test.Sdk" Version="15.7.2" />
-<PackageReference Include="MSTest.TestAdapter" Version="1.3.0" />
-<PackageReference Include="MSTest.TestFramework" Version="1.3.0" />
-<PackageReference Include="System.Security.Permissions" Version="4.4.1" />
-<PackageReference Include="Unity" Version="5.8.6" />
-<PackageReference Include="StyleCop.Analyzers" Version="1.1.0-beta004"/>
+<PackageReference Include="Microsoft.Extensions.Configuration" Version="10.0.3" />
+<PackageReference Include="Microsoft.Extensions.Configuration.Binder" Version="10.0.3" />
+<PackageReference Include="Microsoft.Extensions.Configuration.Json" Version="10.0.3" />
+<PackageReference Include="Microsoft.NET.Test.Sdk" Version="18.13.0" />
+<PackageReference Include="MSTest.TestAdapter" Version="4.5.3" />
+<PackageReference Include="MSTest.TestFramework" Version="4.5.3" />
+<PackageReference Include="Unity" Version="5.11.10" />
 ```
 **Microsoft.NET.Test.Sdk**, **MSTest.TestAdapter**,** MSTest.TestFramework** are prerequisites so that you can execute MSTest framework tests.
 Also, we use Unity inversion of control container inside BELLATRIX for many things.  You will not be able to use it directly, but there are a couple of ways that you will use it in your code for some more complex scenarios.
-Lastly, we install **StyleCop.Analyzers**, we use it to enforce coding standards in the tests code.
 
 EditorConfig
 ------------

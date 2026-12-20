@@ -34,7 +34,7 @@ NOTE: After the release of .NET Framework 5.0, Microsoft officially stopped supp
 
 SDKs and Frameworks Prerequisites
 -------------------------------- 
-[**.NET Core SDK 5**](https://www.microsoft.com/net/download/windows) or higher (usually comes with Visual Studio installation or updates)
+[**.NET SDK 10**](https://dotnet.microsoft.com/download/dotnet/10.0) or higher (usually comes with Visual Studio installation or updates)
 
 For BELLATRIX desktop modules (on Windows) you need [**Node.js**](https://nodejs.org/en/download) and [**Appium**](https://appium.io/) 3.0.0 or higher (`npm install -g appium@latest`). BELLATRIX Desktop works with Appium and its **NovaWindows** driver, so set `"automationName": "NovaWindows"` in the `executionSettings` of the desktop configuration (the default value of the setting is `WinAppDriver`).
 
