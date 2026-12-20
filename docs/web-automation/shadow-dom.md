@@ -9,17 +9,19 @@ anchors:
   overview: Overview
   points-of-concern: Points of Concern
   bellatrix-solution: BELLATRIX Solution
-  inner-logic: Inner Logic
+  supported-locators: Supported Locators
+  playwright: Playwright
+  how-it-works: How It Works
 ---
 Overview
 --------
-Shadow DOM has always been hard to test automatically. The elements are inside shadow root and they are not accessible from outside with Selenium. Also, another problem with testing elements inside the Shadow DOM is the inability to use XPath queries to locate the elements — they can be found only through CSS.
+Shadow DOM has always been hard to test automatically. The elements are inside a shadow root and they are not accessible from outside with the normal locators of Selenium. Also, another problem with testing elements inside the Shadow DOM is that you cannot use XPath queries to search a shadow root. Inside a shadow root you locate elements with CSS.
 While this isn't usually a problem as the CSS queries are quite strong themselves, they have their shortcomings — the inability to search by inner text and to traverse the DOM easily.
 
 Another technical issue is the process, when using Selenium:
 
 ```csharp
-IWebElement element = driver.FindElement(By.XPath("//div[@id='myShadowHost']"));
+IWebElement element = driver.FindElement(By.Id("myShadowHost"));
 ISearchContext shadowRoot = element.GetShadowRoot();
 shadowRoot.FindElement(By.CssSelector("#simpleInput"));
 ```
@@ -35,29 +37,33 @@ Points of Concern
 
 BELLATRIX Solution
 --------
-We have optimized the process of automating the Shadow DOM with BELLATRIX Framework. Using BELLATRIX, you can easily locate elements inside the Shadow DOM using both XPath and CSS and even if the element to be located is in the innermost shadow root, BELLATRIX will automatically search for it and find it — you don't have to write additional code to go inside each individual shadow root.
+BELLATRIX has a **ShadowRoot** component. You create it for the shadow host and then find the elements inside the shadow root with the usual `CreateBy...` methods of the component. It is built on the public Selenium `GetShadowRoot()` API, so you don't have to switch the search context yourself.
+
+If the element is in a nested shadow root, create one **ShadowRoot** component for each nesting level: the outer one from the page, and each inner one from the shadow root that contains its host.
 
 ```csharp
 [TestMethod]
-public void DirectlyFindingElementInNestedShadowRoot_WithXpath()
+public void FindingElementInNestedShadowRoot_WithCss()
 {
     var shadowRoot = App.Components.CreateById<ShadowRoot>("complexShadowHost");
+    var firstActionsRoot = shadowRoot.CreateByCss<ShadowRoot>("tbody tr:first-child td:last-child > div");
 
-    var firstEditAnchor = shadowRoot.CreateByXpath<Anchor>(".//a[@href='#edit']");
-    Assert.AreEqual("edit", firstEditAnchor.InnerText);
-}
-
-[TestMethod]
-public void DirectlyFindingElementInNestedShadowRoot_WithCss()
-{
-    var shadowRoot = App.Components.CreateById<ShadowRoot>("complexShadowHost");
-
-    var firstEditAnchor = shadowRoot.CreateByCss<Anchor>("[href='#edit']");
+    var firstEditAnchor = firstActionsRoot.CreateByCss<Anchor>("[href='#edit']");
     Assert.AreEqual("edit", firstEditAnchor.InnerText);
 }
 ```
 
-While, using native Selenium, this test would have been this complex:
+The same works for deeper nesting. Each level is one more **ShadowRoot**:
+
+```csharp
+var outer = App.Components.CreateById<ShadowRoot>("outerHost");
+var middle = outer.CreateByCss<ShadowRoot>("#middleHost");
+var inner = middle.CreateByCss<ShadowRoot>("#innerHost");
+
+var deepButton = inner.CreateByCss<Button>("#deepButton");
+```
+
+While, using native Selenium, the first test would have been this complex:
 
 ```csharp
 [TestMethod]
@@ -65,30 +71,79 @@ public void FindingElementInNestedShadowRoot() {
     IWebElement shadowHost = driver.FindElement(By.CssSelector("#complexShadowHost"));
     ISearchContext shadowRoot = shadowHost.GetShadowRoot();
 
-    IWebElement innerShadowHost = shadowRoot.FindElement(By.CssSelector("table#shadowTable.tablesorter tbody tr td div"));
+    IWebElement innerShadowHost = shadowRoot.FindElement(By.CssSelector("tbody tr:first-child td:last-child > div"));
     ISearchContext nestedShadowRoot = innerShadowHost.GetShadowRoot();
 
     IWebElement editAnchor = nestedShadowRoot.FindElement(By.CssSelector("[href='#edit']"));
 
-    Assert.AreEqual("edit", editAnchor.InnerText);
+    Assert.AreEqual("edit", editAnchor.Text);
 }
 ```
 
-There are a 2 breaking points in this native Selenium test:
+There are a few breaking points in this native Selenium test:
 - What if the location of the nested shadow host changes?
 - What if another nested shadow root is introduced?
-- What if the edit anchor did not have any attributes and we could have found it only by inner text?
 
-Inner Logic
+With BELLATRIX you change only the locator of the affected **ShadowRoot** or add one more **ShadowRoot** for the new level.
+
+Supported Locators
 --------
-The logic of how BELLATRIX handles Shadow DOM is as follows:
+A **ShadowRoot** searches its shadow root with CSS. Use `CreateByCss` and `CreateAllByCss`. The locators that are built on CSS or on the id, class or link text of the element work too. If you need to find an element by its role or accessible name, use a CSS attribute selector, for example `[role='button'][aria-label='Save']`. BELLATRIX has no separate role locator for C#.
 
-- Get the inner HTML of the initial shadow root through JavaScript script which gets the inner HTML of any nested shadow root while marking it as a custom element ```<shadow-root>```
-- Pass this inner HTML to a HTML parsing library (AngleSharp)
-- Find the element through our locator (CSS or XPath)
-- Build the absolute CSS location of the element
-- Analyze if there are ```<shadow-root>``` elements between the found element and the outermost (initial) shadow root
-- Create them as components, if necessary, and chain them as parent-child while also editing the absolute CSS locator (removing the redundant steps)
-- Finally, pass the absolute CSS locator to Selenium, with SearchContext being the last shadow root.
+| Locator | In a ShadowRoot (BELLATRIX Selenium) |
+| --- | --- |
+| `CreateByCss`, `CreateAllByCss` | Supported |
+| `CreateById`, `CreateByClass`, `CreateByLinkText` | Supported |
+| `CreateByXpath`, `CreateAllByXpath` | Throws `NotSupportedException` |
+| `CreateByTag`, `CreateAllByTag` | Throws `NotSupportedException` |
+| Locators that are built on XPath, such as `CreateByInnerTextContaining` and `CreateByLinkTextContaining` | Throws `NotSupportedException` |
 
-The only prerequisite is to find the initial shadow host and create a ShadowRoot component from which searching will be done.
+The exception is thrown when you call the `CreateBy...` method on the **ShadowRoot**. The message tells you to use CSS. For XPath it is:
+
+```text
+XPath is not supported inside a shadow root. Use CSS (one ShadowRoot per nesting level).
+```
+
+```csharp
+var shadowRoot = App.Components.CreateById<ShadowRoot>("basicShadowHost");
+
+// throws NotSupportedException
+var select = shadowRoot.CreateByXpath<Select>(".//select[@name='select']");
+
+// use CSS instead
+var select = shadowRoot.CreateByCss<Select>("[name='select']");
+```
+
+XPath is only a problem for the **ShadowRoot** itself. When you already have a component that is inside the shadow root, you can search from it with XPath. This is how you go back up in the DOM, which CSS cannot do:
+
+```csharp
+var shadowRoot = App.Components.CreateById<ShadowRoot>("complexShadowHost");
+
+var table = shadowRoot.CreateByCss<Grid>("[id='shadowTable']");
+var firstHeader = table.CreateByXpath<Span>(".//thead//th[1]/span");
+```
+
+Playwright
+--------
+With BELLATRIX Playwright the **ShadowRoot** works the same way, with the difference that CSS pierces the shadow roots. You can find an element in a nested shadow root directly from the outer **ShadowRoot**:
+
+```csharp
+var shadowRoot = App.Components.CreateById<ShadowRoot>("complexShadowHost");
+
+var firstEditAnchor = shadowRoot.CreateByCss<Anchor>("[href='#edit']");
+Assert.AreEqual("edit", firstEditAnchor.InnerText);
+```
+
+Creating one **ShadowRoot** for each nesting level is fine too. The XPath locator and the locators that are built on XPath (`CreateByInnerTextContaining`, `CreateByLinkText`, `CreateByLinkTextContaining`) throw `NotSupportedException` on a **ShadowRoot** in Playwright as well, and so do their `CreateAll...` versions. As in Selenium, you can use XPath from a component that is already inside the shadow root.
+
+How It Works
+--------
+- The **ShadowRoot** component wraps the shadow host element. When you search from it, the search goes to the shadow root of the host, which is returned by the public Selenium `GetShadowRoot()` method. BELLATRIX does not parse the HTML of the shadow root and does not build absolute CSS locators.
+- Before the search, the locator is checked. A locator that cannot search a shadow root throws `NotSupportedException` with a pointer to CSS, as described above.
+- Every nesting level is its own **ShadowRoot**, so a change in the location of one shadow host affects only the locator of that host.
+- The `InnerHtml` property of a **ShadowRoot** returns the inner HTML of its shadow root.
+- A closed shadow root is searched through the driver, so you create the **ShadowRoot** in the same way (BELLATRIX Selenium).
+
+The only prerequisite is to find the shadow host and create a **ShadowRoot** component from which searching will be done.
+
+You can also find elements inside a shadow root by prompt. In that case BELLATRIX uses CSS locators. Read more in [AI features](/web-automation/ai-features/).

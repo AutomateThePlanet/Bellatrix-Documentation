@@ -9,6 +9,7 @@ anchors:
   what-is-azure-key-vault: What Is Azure Key Vault?
   configuration: Configuration
   usage: Usage
+  availability: Availability
 ---
 What is Azure Key Vault?
 ------------------
@@ -59,3 +60,24 @@ string keyVaultValue = KeyVault.GetSecret("saucelabuser");
 var _uri = SecretsResolver.GetSecret(() => ConfigurationService.GetSection<ReportingSettings>().Url);
 ```
 The core difference is that **KeyVault** directly connects and returns the value for the secret in the key vault. At the same time, **SecretsResolver** also checks whether there is a set environmental variable on the execution machine matching the secret name.
+
+Availability
+------------------
+BELLATRIX creates the Key Vault client once, the first time the **KeyVault** class is used. **KeyVault.IsAvailable** tells you whether there is such a client:
+- It is **true** when **isEnabled** is `true` and the **keyVaultEndpoint** is not empty in the **keyVaultSettings** section.
+- It is **false** when the integration is turned off or there is no endpoint.
+
+**IsAvailable** only reflects the configuration. It does not check that the vault can be reached or that your credentials are valid. Such problems are reported when you read a secret. BELLATRIX authenticates with the system-assigned managed identity and falls back to the Azure CLI login.
+
+What happens when you read a secret depends on the service you use:
+- **KeyVault.GetSecret(name)** returns `null` when **IsAvailable** is false.
+- **SecretsResolver.GetSecret(name)** first looks for a machine-level environment variable with that name. If there is none and **IsAvailable** is true, it reads the secret from the Key Vault. Otherwise it throws an `ArgumentException`: you need to initialize an environment variable or a Key Vault secret first.
+
+```csharp
+if (KeyVault.IsAvailable)
+{
+    string password = KeyVault.GetSecret("saucelabuser");
+}
+
+string accessKey = SecretsResolver.GetSecret("accessKey");
+```

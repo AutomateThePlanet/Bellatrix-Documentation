@@ -153,7 +153,8 @@
   "Covers elements and components."
  ],
  "/web-automation/shadow-dom/": [
-  "Covers points of concern, BELLATRIX solution and inner logic.",
+  "Covers points of concern, BELLATRIX solution, supported locators and Playwright.",
+  "Covers points of concern, BELLATRIX solution and supported locators.",
   "Covers points of concern and BELLATRIX solution.",
   "Covers points of concern."
  ],
@@ -418,8 +419,9 @@
   "Covers what Azure DevOps CI is."
  ],
  "/product-integrations/azure-key-vault/": [
-  "Covers what Azure key Vault is and configuration.",
-  "Covers what Azure key Vault is."
+  "Covers what Azure Key Vault is, configuration and availability.",
+  "Covers what Azure Key Vault is and configuration.",
+  "Covers what Azure Key Vault is."
  ],
  "/product-integrations/computer-vision/": [
   "Covers what Azure computer Vision is and configuration.",
