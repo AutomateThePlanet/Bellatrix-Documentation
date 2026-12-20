@@ -23,18 +23,18 @@ You need **~240 MB of free space** (full installation on Windows)
 
 Supported Code Editors
 ----------------------
-The recommended code editor for writing BELLATRIX tests is Visual Studio 2019 or higher (preferably on Windows).
-
-NOTE: After the release of .NET Framework 5.0, Microsoft officially stopped support of .NET Core development in older versions of Visual Studio.
+The recommended code editor for writing BELLATRIX tests is Visual Studio 2026 version 18.0 or higher (preferably on Windows). The BELLATRIX templates target `net10.0`, and Microsoft supports targeting `net10.0` officially only in Visual Studio 18.0 and later, so older versions of Visual Studio are not suitable.
 
 ### Other Supported Editors: ###
 - Visual Studio Code
 - Visual Studio for Mac
 - Rider: Cross-platform .NET IDE
 
+With these editors, use a version that supports the .NET 10 SDK.
+
 SDKs and Frameworks Prerequisites
 -------------------------------- 
-[**.NET Core SDK 5**](https://www.microsoft.com/net/download/windows) or higher (usually comes with Visual Studio installation or updates)
+[**.NET SDK 10**](https://dotnet.microsoft.com/download/dotnet/10.0) or higher. Visual Studio 2026 installs a matching copy of the .NET SDK 10; for the other editors, download the SDK from the link above.
 
 For BELLATRIX desktop modules (on Windows) you need [**Node.js**](https://nodejs.org/en/download) and [**Appium**](https://appium.io/) 3.0.0 or higher (`npm install -g appium@latest`). BELLATRIX Desktop works with Appium and its **NovaWindows** driver, so set `"automationName": "NovaWindows"` in the `executionSettings` of the desktop configuration (the default value of the setting is `WinAppDriver`).
 

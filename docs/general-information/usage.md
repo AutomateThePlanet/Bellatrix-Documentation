@@ -88,14 +88,14 @@ git fetch --tags
 ```bash
 git checkout tags/<tagname>
 ```
-For example, if you want to check out version `4.5.1.0`, you would use:
+For example, if you want to check out version `4.6.0.0`, you would use:
 ```bash
-git checkout tags/4.5.1.0
+git checkout tags/4.6.0.0
 ```
 **Commit the Submodule Change:** Navigate back to your project's root directory, and commit the change to the submodule reference:
 ```bash
 cd ../..
 git add path/to/submodule
-git commit -m "Update BELLATRIX submodule to 4.5.1.0"
+git commit -m "Update BELLATRIX submodule to 4.6.0.0"
 ```
 This process ensures that your project uses a specific, fixed version of BELLATRIX, providing stability and consistency across environments or deployments.

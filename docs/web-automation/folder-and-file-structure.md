@@ -20,17 +20,13 @@ Find detailed information about what each empty project contains or should conta
 NuGet Dependencies
 ------------------
 ```xml
-<PackageReference Include="Microsoft.NET.Test.Sdk" Version="15.7.2" />
-<PackageReference Include="MSTest.TestAdapter" Version="1.3.0" />
-<PackageReference Include="MSTest.TestFramework" Version="1.3.0" />
-<PackageReference Include="System.Security.Permissions" Version="4.4.1" />
-<PackageReference Include="Unity" Version="5.8.6" />
-<PackageReference Include="StyleCop.Analyzers" Version="1.1.0-beta004"/>
+<PackageReference Include="Microsoft.NET.Test.Sdk" Version="18.13.0" />
+<PackageReference Include="MSTest.TestAdapter" Version="4.5.3" />
+<PackageReference Include="MSTest.TestFramework" Version="4.5.3" />
+<PackageReference Include="Unity" Version="5.11.10" />
 ```
-We reference Microsoft configuration packages so that we can work with configuration files where the different framework settings are placed.
 **Microsoft.NET.Test.Sdk**, **MSTest.TestAdapter**, **MSTest.TestFramework** are prerequisites so that you can execute MSTest framework tests.
 Also, we use Unity inversion of control container inside BELLATRIX for many things. You will not be able to use it directly, but there are a couple of ways that you will use it in your code for some more complex scenarios.
-Lastly, we install StyleCop.Analyzers, we use it to enforce coding standards in the tests code.
 
 EditorConfig
 ------------
@@ -43,16 +39,9 @@ EditorConfig
 
 StyleCop
 --------
-**StyleCop** is an open source static code analysis tool from Microsoft that checks C# code for conformance to **StyleCop**'s recommended coding styles and a subset of Microsoft's .NET Framework Design Guidelines.
-The **StyleCopAnalyzers** open source project is similar to **EditorConfig**. It integrates with all versions of Visual Studio. It contains set of style and consistency rules. The code is checked on a build. If some of the rules are violated warning messages are displayed. This way you can quickly locate the problems and fix them.
+**StyleCop** is an open source static code analysis tool that checks C# code for conformance to recommended coding styles. The [StyleCopAnalyzers](https://github.com/DotNetAnalyzers/StyleCopAnalyzers) project brings its rules to the build as the **StyleCop.Analyzers** NuGet package.
 
-You can find more detailed information [in the StyleCopAnalyzers repository](https://github.com/DotNetAnalyzers/StyleCopAnalyzers).
-
-All projects come with predefined StyleCop rules:
-- stylecop.json
-- StyleCopeRules.ruleset
-
-**Note**: *You can reuse both .editorconfig and StyleCop files. Place them in a folder inside your solution and change their paths inside your projects' MSBuild files. As with .editorconfig, you can change the predefined rules to fit your company's standards.*
+The BELLATRIX project templates do not install **StyleCop.Analyzers** and do not reference a StyleCop ruleset, so no StyleCop rules are applied to them by default. The BELLATRIX repository only keeps a **stylecop.json** and a **StyleCopeRules.ruleset** file in its **shared** folder. If you want StyleCop in your tests, add the **StyleCop.Analyzers** package to your test project and reference these two files in its project file.
 
 Test Framework Settings
 -----------------------
