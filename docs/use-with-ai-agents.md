@@ -19,12 +19,12 @@ The full guide is at [bellatrix.solutions/agent](https://bellatrix.solutions/age
 
 Install the CLI
 ---------------
-Once per machine. You need the .NET SDK 8 or later. The CLI is the [Bellatrix.Cli](https://www.nuget.org/packages/Bellatrix.Cli) package on NuGet:
+Once per machine. You need the .NET SDK 10 or later. The CLI is the [Bellatrix.Cli](https://www.nuget.org/packages/Bellatrix.Cli) package on NuGet:
 ```bash
 dotnet tool install -g Bellatrix.Cli
 bellatrix --version
 ```
-The last command prints the version, for example `{"version":"3.2.0"}`. Details, drivers and updates: [Install and update](https://bellatrix.solutions/agent/install/).
+The last command prints the version, for example `{"version":"3.3.0"}`. Details, drivers and updates: [Install and update](https://bellatrix.solutions/agent/install/).
 
 Set Up Your Agent
 -----------------
@@ -32,7 +32,7 @@ In the root of your test repository, run:
 ```bash
 bellatrix init --agent claude --language csharp --domains desktop,web,mobile
 ```
-Replace `claude` with your agent and keep only the app types you test. `init` writes the BELLATRIX skills and helper agents into your repository, in your agent's own layout. Supported agents and app types: [Support matrix](https://bellatrix.solutions/agent/support-matrix/). All options: [Set up your agent](https://bellatrix.solutions/agent/init/).
+Replace `claude` with your agent and keep only the app types you test. For API tests add `api` to `--domains`. `init` writes the BELLATRIX skills and helper agents into your repository, in your agent's own layout. Supported agents and app types: [Support matrix](https://bellatrix.solutions/agent/support-matrix/). All options: [Set up your agent](https://bellatrix.solutions/agent/init/).
 
 Your test project references BELLATRIX as usual (see [How to Use Starter Kits?](../general-information/how-to-use-starter-kits/)).
 
