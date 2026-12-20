@@ -28,17 +28,18 @@ NuGet Dependencies
 <PackageReference Include="MSTest.TestFramework" Version="4.5.3" />
 <PackageReference Include="Unity" Version="5.11.10" />
 ```
+
+**Note**: *The version may vary if you install the template now.*
+
 **Microsoft.NET.Test.Sdk**, **MSTest.TestAdapter**,** MSTest.TestFramework** are prerequisites so that you can execute MSTest framework tests.
 Also, we use Unity inversion of control container inside BELLATRIX for many things.  You will not be able to use it directly, but there are a couple of ways that you will use it in your code for some more complex scenarios.
 
 EditorConfig
 ------------
-**EditorConfig** helps developers define and maintain consistent coding styles between different editors and IDEs. The **EditorConfig** project consists of a file format for defining coding styles and a collection of text editor plugins that enable editors to read the file format and adhere to defined styles. **EditorConfig** files are easily readable, and they work nicely with version control systems. You can override the global Visual Studio settings through a **.editorconfig **file placed on solution level. All projects come with a predefined set of this rules that we advise you to use. You can always change them to follow your company's global coding standards.
+**EditorConfig** helps developers define and maintain consistent coding styles between different editors and IDEs. The **EditorConfig** project consists of a file format for defining coding styles and a collection of text editor plugins that enable editors to read the file format and adhere to defined styles. **EditorConfig** files are easily readable, and they work nicely with version control systems. You can override the global Visual Studio settings through a **.editorconfig** file placed on solution level. The BELLATRIX project templates do not contain a **.editorconfig** file. The BELLATRIX repository has one at its root and one in its **shared** folder; you can use them as examples and change the rules to follow your company's global coding standards.
 
 **.editorconfig** You can read more about it [here](https://www.automatetheplanet.com/coding-styles-editorconfig/).
 
-
-**Note**: *The version may vary if you install the template now.*
 
 StyleCop
 --------
