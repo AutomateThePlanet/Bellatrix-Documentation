@@ -122,3 +122,5 @@ If you don't use the attribute, the default information from the configuration w
   ]
 }
 ```
+
+With `shouldStartLocalService` set to `true` (the default), BELLATRIX can start the Appium server for you: call `App.StartAppiumServer()` before the tests. Call `App.StopAppiumServer()` after them. It stops the Appium server that BELLATRIX started, together with its child processes. See [System Requirements](/general-information/system-requirements/) for what you need to install.

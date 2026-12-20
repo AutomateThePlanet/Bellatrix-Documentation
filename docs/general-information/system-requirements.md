@@ -36,6 +36,8 @@ SDKs and Frameworks Prerequisites
 -------------------------------- 
 [**.NET Core SDK 5**](https://www.microsoft.com/net/download/windows) or higher (usually comes with Visual Studio installation or updates)
 
-For BELLATRIX desktop modules you need to download [**WinAppDriver**](https://github.com/Microsoft/WinAppDriver/releases). You need to make sure it is started before running any BELLATRIX desktop tests.
+For BELLATRIX desktop modules (on Windows) you need [**Node.js**](https://nodejs.org/en/download) and [**Appium**](https://appium.io/) 3.0.0 or higher (`npm install -g appium@latest`). BELLATRIX Desktop works with Appium and its **NovaWindows** driver, so set `"automationName": "NovaWindows"` in the `executionSettings` of the desktop configuration (the default value of the setting is `WinAppDriver`).
+
+By default (`"shouldStartLocalService": "true"`) you do not start Appium yourself. Call `App.StartAppiumServer()` in the `TestsInitialize` class of your desktop tests. It checks the Appium version, installs or updates the NovaWindows driver, and starts the Appium server on the host and port from the `url` of `executionSettings`. Set `shouldStartLocalService` to `false` if you start Appium yourself before running the tests.
 
 For BELLATRIX mobile modules you need to download and install [**Appium**](http://appium.io/). You need to make sure it is started before running any BELLATRIX mobile tests.

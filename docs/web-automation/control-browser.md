@@ -114,6 +114,7 @@ By default BELLATRIX includes internal module for handling residual browsers and
 BELLATRIX stops only the driver processes that it started itself, together with the browsers that those drivers started. These are the child processes of the test process. A driver or a browser that you started, that another tool started, or that belongs to another test run on the same machine is not touched. Nothing is stopped before the first driver of the test run has been started.
 Leftover drivers of an earlier crashed test run are not removed anymore, because they are not child processes of the current run. Close them yourself.
 The same rule is used in BELLATRIX Playwright: only the browsers that the test run started are stopped.
+Other processes that you start yourself are not touched by this service. `ProcessProvider.StopProcessTree` stops a process that you started, together with its child processes. The API templates use it in `AssemblyCleanup` to stop the test API they start, and `App.StopAppiumServer()` uses it to stop the Appium server that `App.StartAppiumServer()` started for the desktop tests. `ProcessProvider.CloseProcess` only releases the handle of a process and does not stop it.
 It is a bit tricky to handle such processes when parallel execution is enabled. We use a different logic in this case. You need to let BELLATRIX know if you will execute the tests in parallel. You need to set the isParallelExecutionEnabled to true in the testFrameworkSettings.json configuration file.
 ```json
 "processCleanupSettings": {
