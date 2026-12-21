@@ -27,7 +27,6 @@ The recommended code editor for writing BELLATRIX tests is Visual Studio 2026 ve
 
 ### Other Supported Editors: ###
 - Visual Studio Code
-- Visual Studio for Mac
 - Rider: Cross-platform .NET IDE
 
 With these editors, use a version that supports the .NET 10 SDK.
