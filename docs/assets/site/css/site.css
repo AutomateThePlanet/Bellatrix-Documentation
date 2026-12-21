@@ -257,3 +257,32 @@ video.tat-contain { display: block; width: 100%; max-width: 1000px; height: auto
 @supports (overflow-x: clip) {
   body.bx2-page { overflow-x: clip; }
 }
+
+/* ===== cookie consent (vendor/cookieconsent, consent.js): theme colours, AA contrast, visible focus, readable at 390px ===== */
+#cc-main {
+  --cc-font-family: inherit; --cc-z-index: 2000;
+  --cc-bg: #fff; --cc-primary-color: #14234c; --cc-secondary-color: #3b4560; --cc-link-color: #274492;
+  --cc-btn-primary-bg: #274492; --cc-btn-primary-color: #fff; --cc-btn-primary-hover-bg: #14234c; --cc-btn-primary-hover-color: #fff;
+  --cc-btn-secondary-bg: #e6ebf6; --cc-btn-secondary-color: #14234c; --cc-btn-secondary-hover-bg: #d3dbee; --cc-btn-secondary-hover-color: #14234c;
+  --cc-toggle-off-bg: #5d6578; --cc-toggle-on-bg: #274492; --cc-footer-bg: #eef1f8; --cc-footer-color: #3b4560; --cc-separator-border-color: #d9dfee;
+  --cc-cookie-category-block-bg: #f3f5fa; --cc-cookie-category-block-hover-bg: #e9edf6;
+}
+#cc-main .cm, #cc-main .pm { box-shadow: 0 8px 28px rgba(20, 35, 76, 0.28); }
+#cc-main .cm__desc, #cc-main .pm__section-desc, #cc-main .pm__desc { font-size: 15px; line-height: 1.5; }
+#cc-main .cm__btn, #cc-main .pm__btn { font-size: 15px; font-weight: 700; min-height: 44px; }
+#cc-main a { color: #274492; text-decoration: underline; }
+#cc-main button:focus-visible, #cc-main a:focus-visible, #cc-main .section__toggle:focus-visible + .toggle__icon,
+#cc-main .pm__section-title:focus-visible { outline: 3px solid #274492; outline-offset: 2px; }
+#cc-main .cm__btn:focus-visible, #cc-main .pm__btn:focus-visible { outline-color: #14234c; box-shadow: 0 0 0 5px #fff; }
+@media screen and (max-width: 30em) {
+  #cc-main .cm { max-height: 90vh; overflow-y: auto; }
+  #cc-main .cm__title { font-size: 1.0625rem; }
+}
+@media (prefers-reduced-motion: reduce) { #cc-main, #cc-main * { transition: none !important; } }
+
+/* "Cookie settings" button in the footer's sub row, same look as the Privacy Policy link before it ("Privacy Policy · Cookie settings") */
+#footer-sub .cookie-settings-link {
+  background: none; border: 0; padding: 0; font: inherit; color: #0b1430; text-decoration: none; cursor: pointer;
+}
+#footer-sub .cookie-settings-link:hover { color: #000; }
+#footer-sub .cookie-settings-link:focus-visible { outline: 3px solid #274492; outline-offset: 2px; }

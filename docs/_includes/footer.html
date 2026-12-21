@@ -1,7 +1,4 @@
 {% include site-footer.html %}
-{%- if site.google_analytics and site.google_analytics.size > 0 and jekyll.environment == 'production' %}
-<div id="cookie-settings" class="container tat-r tat-middle"><button type="button" class="cookie-settings-link" data-cookie-settings>Cookie settings</button></div>
-{%- endif %}
 <script defer src="{{ '/assets/site/js/interactive.js' | relative_url }}"></script>
 <script defer src="{{ '/assets/docs/js/vendor/lunr.min.js' | relative_url }}"></script>
 <script defer src="{{ '/assets/docs/js/docs-search.js' | relative_url }}"></script>
