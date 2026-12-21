@@ -189,6 +189,12 @@
     items[active].scrollIntoView({ block: 'nearest' });
   }
 
+  // one GA4 "search" event per submitted query (Enter or a result click), only when analytics was accepted
+  function track() {
+    var text = input.value.trim();
+    if (text && typeof window.gtag === 'function') window.gtag('event', 'search', { search_term: text });
+  }
+
   var timer = null;
   input.addEventListener('input', function () { clearTimeout(timer); timer = setTimeout(update, 120); });
   input.addEventListener('focus', function () { load(); if (input.value.trim()) update(); });
@@ -197,6 +203,7 @@
     else if (e.key === 'ArrowUp') { e.preventDefault(); move(-1); }
     else if (e.key === 'Enter') {
       e.preventDefault();
+      track();
       var items = box.querySelectorAll('.docs-search-result');
       var target = items[active >= 0 ? active : 0];
       if (target) window.location.href = target.href;
@@ -207,6 +214,9 @@
     }
   });
   form.addEventListener('submit', function (e) { e.preventDefault(); });
+  box.addEventListener('click', function (e) {
+    if (e.target.closest && e.target.closest('a.docs-search-result')) track();
+  });
   document.addEventListener('click', function (e) {
     if (!box.hidden && !box.contains(e.target) && !form.contains(e.target)) open(false);
   });

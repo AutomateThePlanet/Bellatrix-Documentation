@@ -261,3 +261,16 @@ page may not show.
   }
   </script>
 {%- endunless %}
+{%- comment -%} Search engine ownership tags (only when set in _config.yml) and cookie consent. Consent + GA4 only in production builds. {%- endcomment -%}
+{%- if site.google_site_verification and site.google_site_verification.size > 0 %}
+  <meta name="google-site-verification" content="{{ site.google_site_verification | escape }}">
+{%- endif %}
+{%- if site.bing_site_verification and site.bing_site_verification.size > 0 %}
+  <meta name="msvalidate.01" content="{{ site.bing_site_verification | escape }}">
+{%- endif %}
+{%- if site.google_analytics and site.google_analytics.size > 0 and jekyll.environment == 'production' %}
+  <link rel="stylesheet" href="{{ '/assets/docs/js/vendor/cookieconsent/cookieconsent.css' | relative_url }}">
+  <script>window.consentConfig = { gaId: {{ site.google_analytics | jsonify }}, cookieDomain: {{ site.cookie_domain | jsonify }}, privacyPolicyUrl: {{ site.privacy_policy_url | jsonify }} };</script>
+  <script defer src="{{ '/assets/docs/js/vendor/cookieconsent/cookieconsent.umd.js' | relative_url }}"></script>
+  <script defer src="{{ '/assets/docs/js/consent.js' | relative_url }}"></script>
+{%- endif %}
