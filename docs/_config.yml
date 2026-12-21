@@ -24,6 +24,13 @@ seo_language: "C#"
 social_image: "/images/og-docs.png" # 1200x630, built by tools/og-image/build-og-image.mjs
 social_image_width: 1200
 social_image_height: 630
+# cookie consent + Google Analytics 4 (production builds only, loaded after consent: _includes/head-seo.html, assets/docs/js/consent.js)
+google_analytics: "G-ERN3L73CBX"
+cookie_domain: ".bellatrix.solutions"
+privacy_policy_url: "https://www.automatetheplanet.com/privacy-policy/"
+# search engine ownership meta tags, written only when not empty
+google_site_verification: ""
+bing_site_verification: ""
 email: aangelov@bellatrix.solutions
 description: >- # this means to ignore newlines until "baseurl:"
   Here you can find rich documentation about the different features and configurations of Bellatrix Test Framework.
